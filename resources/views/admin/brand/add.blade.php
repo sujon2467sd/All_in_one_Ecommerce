@@ -1,6 +1,6 @@
 @extends('master')
 @section('adminSection')
-<!-- Section Start -->
+{{-- <!-- Section Start --> test  --}}
 <section class="add_category">
     <div class="container">
         <!-- Header -->
