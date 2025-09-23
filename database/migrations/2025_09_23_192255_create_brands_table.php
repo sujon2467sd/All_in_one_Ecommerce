@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('serial')->nullable();
             $table->json('name')->nullable();
             $table->string('logo',120)->nullable();
+            $table->string('logo_alt_text',120)->nullable();
             $table->tinyInteger('status')->default(1)->comment('Active : 1, Inactive : 2')->nullable();
             $table->tinyInteger('top')->default(1)->comment('No : 1, Yes : 2')->nullable();
             $table->timestamps();

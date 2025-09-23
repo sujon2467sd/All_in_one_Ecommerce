@@ -40,7 +40,7 @@
                         </div>
                         <div class="mb-4">
                             <label for="imagealt" class="form-label fw-medium" data-translate-key="set_imgalt_label">Image alt Text*</label>
-                            <input type="text" class="form-control" id="imagealt" placeholder="Ex: Apex Brand" data-translate-key="new_imgalt_placeholder">
+                            <input type="text" class="form-control" id="imagealt" placeholder="Ex: Apex Brand" name="logo_alt_text" data-translate-key="new_imgalt_placeholder">
                         </div>
                     
                 </div>
@@ -50,7 +50,7 @@
                     <div class="upload-panel">
                         <!-- Box -->
                         <div class="upload-box" id="uploadBox" title="Click to upload or drag &amp; drop">
-                            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/jpg" hidden="">
+                            <input type="file" id="imageInput" name="logo" accept="image/jpeg,image/png,image/jpg" hidden="">
                             <img id="previewImg" class="upload-preview" alt="preview">
                             <div class="upload-placeholder">
                                 <div class="upload-icons">
@@ -196,10 +196,13 @@
             brandName: {
                 required: true,
             }
+            logo_alt_text: {
+                required: true,
+            }
         },
         messages: {
             brandName: {
-                required: "Brand Name is required",
+                required: "Logo Alt Text is required",
             }
         },
         submitHandler: function(form) {
