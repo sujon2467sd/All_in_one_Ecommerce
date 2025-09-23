@@ -40,5 +40,6 @@ Route::middleware(['admin'])->group(function () {
     // Brand
     Route::controller(BrandController::class)->group(function () {
         Route::get('/brand/create', 'create')->name('admin.brand.create');
+        Route::post('/brand/create', 'store')->name('admin.brand.store');
     });
 });

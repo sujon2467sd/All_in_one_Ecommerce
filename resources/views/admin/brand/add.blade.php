@@ -28,7 +28,8 @@
         </div>
 
         <!-- Add Category Form Card -->
-        <div class="card-custom"><form method="POST" id="fromBrnad">
+        <div class="card-custom"><form method="POST" id="fromBrnad" action="{{ route('admin.brand.store') }}">
+            @csrf
             <div class="row g-4">
                 
                 <!-- Left: inputs -->
@@ -36,7 +37,7 @@
                     
                         <div class="mb-4">
                             <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel" data-translate-key="category_name_label">Brand Name* (EN)</label>
-                            <input type="text" class="form-control" id="categoryName" placeholder="Ex: Lux" data-translate-key="new_category_placeholder" name="brandName">
+                            <input type="text" class="form-control" id="categoryName" placeholder="Ex: Lux" data-translate-key="new_category_placeholder" name="name">
                         </div>
                         <div class="mb-4">
                             <label for="imagealt" class="form-label fw-medium" data-translate-key="set_imgalt_label">Image alt Text*</label>
@@ -193,17 +194,26 @@
 <script>
     $("#fromBrnad").validate({
         rules: {
-            brandName: {
+            name: {
                 required: true,
-            }
+            },
             logo_alt_text: {
                 required: true,
-            }
+            },
+            logo: {
+                required: true,
+            },
         },
         messages: {
-            brandName: {
+            name: {
+                required: "Brand name is required",
+            },
+            logo_alt_text: {
                 required: "Logo Alt Text is required",
-            }
+            },
+            logo: {
+                required: "Logo file is required",
+            },
         },
         submitHandler: function(form) {
             form.submit();
