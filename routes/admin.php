@@ -12,6 +12,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\BrandController;
 
 Route::middleware('guest')->group(function () {
     Route::get('admin/login', [AdminController::class, 'login'])
@@ -36,4 +37,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::post('/admin/logout', [AdminController::class, 'Adminlogout'])->name('admin.logout');
+    // Brand
+    Route::controller(BrandController::class)->group(function () {
+        Route::get('/brand/create', 'create')->name('admin.brand.create');
+    });
 });

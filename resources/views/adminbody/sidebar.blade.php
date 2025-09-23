@@ -159,7 +159,7 @@
                 </div>
                 <ul class="submenu">
                   <li class="submenu-item">
-                    <a href="brand_add.html">
+                    <a href="{{ route('admin.brand.create') }}">
                       <span>Add New</span>
                     </a>
                   </li>
