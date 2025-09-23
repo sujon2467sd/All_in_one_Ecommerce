@@ -18,6 +18,13 @@
     <link rel="stylesheet" href="{{ asset('') }}backend/css/style.css">
     <link rel="stylesheet" href="{{ asset('') }}backend/css/global.css">
     <link rel="stylesheet" href="{{ asset('') }}backend/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="{{ asset('') }}backend/js/delete.js"></script>
+    <script src="{{ asset('') }}backend/js/notification.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
 </head>
 <body>
     <!-- Dashboard Area Start -->
@@ -99,7 +106,6 @@
       // Dashboard Main Page -> Admin Wallet Order Chart End
      </script>
     <!-- JS Libraries -->
-    <script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
     <script src="{{ asset('') }}backend/js/app.js"></script> 
     <script src="{{ asset('') }}backend/js/vendor/all.min.js"></script>
     <script src="{{ asset('') }}backend/js/vendor/bootstrap.bundle.min.js"></script>
