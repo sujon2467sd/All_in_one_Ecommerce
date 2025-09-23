@@ -102,9 +102,10 @@
     <script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
     <script src="{{ asset('') }}backend/js/app.js"></script> 
     <script src="{{ asset('') }}backend/js/vendor/all.min.js"></script>
-    <script src="{{ asset('') }}backend/js/vendor/bootstrap.min.js"></script>
+    <script src="{{ asset('') }}backend/js/vendor/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('') }}backend/js/vendor/swiper-bundle.min.js"></script>
     <script src="{{ asset('') }}backend/js/vendor/chart-4.5.0.js"></script>
+    <script src="{{ asset('') }}backend/js/vendor/popper.min.js"></script>
 
     
 </body>
