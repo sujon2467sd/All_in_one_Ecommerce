@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 23, 2025 at 07:52 PM
+-- Generation Time: Sep 25, 2025 at 08:50 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -63,6 +63,34 @@ CREATE TABLE `admin_password_resets` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `brands`
+--
+
+CREATE TABLE `brands` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `uid` varchar(255) NOT NULL,
+  `generated_by` bigint(20) UNSIGNED DEFAULT NULL,
+  `serial` int(11) DEFAULT NULL,
+  `name` text DEFAULT NULL,
+  `slug` varchar(255) NOT NULL,
+  `logo` varchar(120) DEFAULT NULL,
+  `logo_alt_text` varchar(120) DEFAULT NULL,
+  `status` tinyint(4) DEFAULT 1 COMMENT 'Active : 1, Inactive : 2',
+  `top` tinyint(4) DEFAULT 1 COMMENT 'No : 1, Yes : 2',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `brands`
+--
+
+INSERT INTO `brands` (`id`, `uid`, `generated_by`, `serial`, `name`, `slug`, `logo`, `logo_alt_text`, `status`, `top`, `created_at`, `updated_at`) VALUES
+(9, '01K613671JK4QWAE3R131WDKQW', 1, NULL, 'Apex', 'apex', 'uploads/images/brand/1758826024_musaib.jpg', 'apex', 1, 1, '2025-09-25 12:46:51', '2025-09-25 12:47:04');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `cache`
 --
 
@@ -71,16 +99,6 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `cache`
---
-
-INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('tech-dot-it-cache-admin@admin|127.0.0.1', 'i:1;', 1758397741),
-('tech-dot-it-cache-admin@admin|127.0.0.1:timer', 'i:1758397741;', 1758397741),
-('tech-dot-it-cache-majid.bd905@gmail.com|127.0.0.1', 'i:1;', 1758647383),
-('tech-dot-it-cache-majid.bd905@gmail.com|127.0.0.1:timer', 'i:1758647383;', 1758647383);
 
 -- --------------------------------------------------------
 
@@ -191,7 +209,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (22, '2025_09_20_091437_create_settings_table', 1),
 (23, '2025_09_20_091721_create_admin_password_resets_table', 1),
 (24, '2025_09_20_091736_create_seller_password_resets_table', 1),
-(25, '2025_09_20_092050_create_login_infos_table', 1);
+(25, '2025_09_20_092050_create_login_infos_table', 1),
+(30, '2025_09_23_192255_create_brands_table', 2);
 
 -- --------------------------------------------------------
 
@@ -309,8 +328,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('g30FXo860s2PHiWKt1PzMKn2DE8RgEvn9gkZ425l', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiQ0llSWcwOW1nclhVUDI5V08zVjhYRlh1NmhlSGl5YjVxQUtuMURPeiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzQ6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9icmFuZC9jcmVhdGUiO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1758649522),
-('ZpZIJuq8U2NMvQC8rrY4UamMJWIOh3GRDWZw6INa', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiNTIwVWNUelRTeTUybGVHNXRDUllTZ1RXZ25kWGZ4T0UxSW92ZUdKNyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7fX0=', 1758399751);
+('3Gea1T322NHmhvaHbv3HR7RCCz3wEAfLaINVZMLz', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiSVJ2MUhTVGdyVDhKOEJORDd2c2k4MWlWMFVmSWt4OE1mdWxwRUJLQSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzI6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9icmFuZC9saXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1758826024);
 
 -- --------------------------------------------------------
 
@@ -386,7 +404,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `uid`, `name`, `username`, `role`, `email`, `phone`, `balance`, `email_verified_at`, `address`, `google_id`, `password`, `image`, `status`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, NULL, 'Tech Dot IT', NULL, 'admin', 'admin@admin.com', NULL, 0.00000000, NULL, NULL, NULL, '$2y$12$ID.jXuWXEUO8dY3dudKpaee9eRlmT./3k4XV0sRnz1yOjD4FhN3Ey', NULL, '1', 'T0EUnemw3U2ZHvNtOSI6cCPksfkHbZtYE62iHdbrQ6vEPSWUXxopLZQ9kFqy', '2025-09-20 13:42:50', '2025-09-20 13:42:50');
+(1, NULL, 'Tech Dot IT', NULL, 'admin', 'admin@admin.com', NULL, 0.00000000, NULL, NULL, NULL, '$2y$12$ID.jXuWXEUO8dY3dudKpaee9eRlmT./3k4XV0sRnz1yOjD4FhN3Ey', NULL, '1', 'S3LHjx7QXOV4LEZ0RsuwNRWZGA7uKQEbeaA7tmFtoDxj3r0LoZLMMMPwrPb0', '2025-09-20 13:42:50', '2025-09-20 13:42:50'),
+(2, NULL, 'Customer', NULL, 'customer', 'customer@gmail.com', NULL, 0.00000000, NULL, NULL, NULL, '$2y$12$3aJ8fKQvU5xFHiLNx0DJIeaAMx2S1ADIjM.O27ri1c0VEb.7Mq4I2', NULL, '1', NULL, '2025-09-23 13:05:11', '2025-09-23 13:05:11');
 
 --
 -- Indexes for dumped tables
@@ -407,6 +426,13 @@ ALTER TABLE `admins`
 ALTER TABLE `admin_password_resets`
   ADD PRIMARY KEY (`id`),
   ADD KEY `admin_password_resets_uid_index` (`uid`);
+
+--
+-- Indexes for table `brands`
+--
+ALTER TABLE `brands`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `brands_slug_unique` (`slug`);
 
 --
 -- Indexes for table `cache`
@@ -537,6 +563,12 @@ ALTER TABLE `admin_password_resets`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `brands`
+--
+ALTER TABLE `brands`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
 -- AUTO_INCREMENT for table `failed_jobs`
 --
 ALTER TABLE `failed_jobs`
@@ -558,7 +590,7 @@ ALTER TABLE `login_infos`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -594,7 +626,7 @@ ALTER TABLE `settings`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
