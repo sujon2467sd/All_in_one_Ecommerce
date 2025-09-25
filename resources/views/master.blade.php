@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="{{ asset('') }}backend/css/vendor/all.min.css">
     <link rel="stylesheet" href="{{ asset('') }}backend/css/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('') }}backend/css/vendor/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ asset('') }}backend/css/vendor/sweetalert2.all.min.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('') }}backend/css/style.css">
@@ -112,7 +113,28 @@
     <script src="{{ asset('') }}backend/js/vendor/swiper-bundle.min.js"></script>
     <script src="{{ asset('') }}backend/js/vendor/chart-4.5.0.js"></script>
     <script src="{{ asset('') }}backend/js/vendor/popper.min.js"></script>
+    <script src="{{ asset('') }}backend/js/vendor/sweetalert2.all.min.js"></script>
+   <script>
+    @if (Session::has('message'))
+            var type = "{{ Session::get('alert-type', 'info') }}"
+            switch (type) {
+                case 'info':
+                    toastr.info(" {{ Session::get('message') }} ");
+                    break;
 
-    
+                case 'success':
+                    toastr.success(" {{ Session::get('message') }} ");
+                    break;
+
+                case 'warning':
+                    toastr.warning(" {{ Session::get('message') }} ");
+                    break;
+
+                case 'error':
+                    toastr.error(" {{ Session::get('message') }} ");
+                    break;
+            }
+        @endif
+    </script>
 </body>
 </html>

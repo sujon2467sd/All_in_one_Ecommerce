@@ -164,7 +164,7 @@
                     </a>
                   </li>
                   <li class="submenu-item">
-                    <a href="brand_list.html">
+                    <a href="{{ route('admin.brand.list') }}">
                       <span>List</span>
                     </a>
                   </li>

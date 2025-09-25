@@ -40,10 +40,11 @@ Route::middleware(['admin'])->group(function () {
     // Brand
     Route::controller(BrandController::class)->group(function () {
         Route::get('/brand/create', 'create')->name('admin.brand.create');
+        Route::get('/brand/list', 'list')->name('admin.brand.list');
         Route::post('/brand/store', 'store')->name('admin.brand.store');
-        Route::get('/brand/edit-{uid}', 'edit')->name('admin.brand.edit');
-        Route::post('/brand/update-{brand}', 'update')->name('admin.brand.update');
-        Route::post('/brand/delete-{uid}', 'destroy')->name('admin.brand.delete');
-        Route::post('/brand/create', 'store')->name('admin.brand.store');
+        Route::get('/brand/edit/{uid}', 'edit')->name('admin.brand.edit');
+        Route::post('/brand/update/{brand}', 'update')->name('admin.brand.update');
+        Route::get('/brand/delete/{uid}', 'destroy')->name('admin.brand.delete');
+        Route::post('/brand/status/{uid}', 'updateStatus');
     });
 });

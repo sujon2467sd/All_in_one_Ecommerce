@@ -16,7 +16,8 @@ return new class extends Migration
             $table->string('uid')->uniqid();
             $table->unsignedBigInteger('generated_by')->nullable();
             $table->integer('serial')->nullable();
-            $table->json('name')->nullable();
+            $table->text('name')->nullable();
+            $table->string('slug')->unique();
             $table->string('logo',120)->nullable();
             $table->string('logo_alt_text',120)->nullable();
             $table->tinyInteger('status')->default(1)->comment('Active : 1, Inactive : 2')->nullable();

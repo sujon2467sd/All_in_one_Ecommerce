@@ -34,62 +34,34 @@
                 </div>
             </div>
         </div>
-
-        {{-- success message start --}}
-        @if(Session::get('success'))
-        <div class="alert alert-success">
-            {{session::get('success')}}
-        </div>
-        @endif
-        {{-- sucess message end --}}
-
-        {{-- error message start --}}
-        @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
-        {{-- error message end --}}
-
-
         <!-- Add Brand Form Card -->
-        <div class="card-custom"><form method="POST" id="fromBrnad" action="{{ route('admin.brand.store') }}">
+        <div class="card-custom">
+          <form method="POST" id="fromBrnad" action="{{ route('admin.brand.store') }}" enctype="multipart/form-data">
             @csrf
             <div class="row g-4">
                 
                 <!-- Left: inputs -->
                 <div class="col-lg-6">
-                    <form action="{{route('admin.brand.store')}}" method="POST" id="categoryForm"
-                        enctype="multipart/form-data">
-                        @csrf
-
                         <div class="mb-4">
                             <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
                                 data-translate-key="category_name_label">Brand Name* (EN)</label>
-
-                            <input type="text" name="name[en]" class="form-control"
-                                value="{{ old('name.en', $brand->name['en'] ?? '') }}">
+                            <input type="text" name="name" class="form-control"
+                                value="{{ old('name') }}" placeholder="Ex: Apex">
+                            @error('name')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                            <span id="nameError"></span>
                         </div>
-
-                        <div class="mb-4">
-                            <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
-                                data-translate-key="category_name_label">Brand Name* (BN)</label>
-
-                            <input type="text" name="name[bn]" class="form-control"
-                                value="{{ old('name.bn', $brand->name['bn'] ?? '') }}">
-                        </div>
-
                         <div class="mb-4">
                             <label for="imagealt" class="form-label fw-medium"
                                 data-translate-key="set_imgalt_label">Image alt Text*</label>
                             <input type="text" name="logo_alt_text" class="form-control" id="imagealt"
                                 placeholder="Ex: Apex Brand" data-translate-key="new_imgalt_placeholder">
+                                @error('logo_alt_text')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                                <span id="logoAltError"></span>
                         </div>
-
                 </div>
 
                 <!-- Right: upload -->
@@ -98,9 +70,8 @@
                         <!-- Box -->
 
                         <div class="upload-box" id="uploadBox" title="Click to upload or drag &amp; drop">
-                            <input type="file" name="logo" id="imageInput">
-                            {{-- <input type="file" name="logo" id="imageInput" accept="image/jpeg,image/png,image/jpg"
-                                hidden=""> --}}
+                            <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg"
+                                hidden="">
                             <img id="previewImg" class="upload-preview" alt="preview">
                             <div class="upload-placeholder">
                                 <div class="upload-icons">
@@ -111,9 +82,13 @@
                                         upload</span><br><span data-translate-key="drag_and_drop"
                                         class="text-secondary">or drag and drop</span>
                                 </div>
+                                
+                                @error('logo_file')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                                <span id="logoError"></span>
                             </div>
                         </div>
-
                         <!-- Aside -->
                         <div class="upload-aside">
                             <h6 data-translate-key="category_logo_label">Brand Logo</h6>
@@ -123,14 +98,13 @@
                                     x 500 px)</p>
                             </div>
                             <div class="d-flex gap-2">
-                                <button id="resetBtn" class="btn-reset px-3"
+                                <button type="button" id="resetBtn" class="btn-reset px-3"
                                     data-translate-key="reset_button">Reset</button>
                                 <button class="btn btn-primary px-3" data-translate-key="submit_button">Submit</button>
                             </div>
                         </div>
                     </div>
                 </div>
-                </form>
             </div>
         </form>
         </div>
@@ -163,7 +137,7 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table">
+                <table class="table mb-0">
                     <thead>
                         <tr>
                             <th data-translate-key="th_id">ID</th>
@@ -177,65 +151,59 @@
                     </thead>
                     <tbody id="orderTableBody">
                         <!-- Data Rows Start Here -->
-                        @foreach ($brands as $key=>$value)
-                        <tr style="display: table-row;">
+                        @if($brands->count()>0)
+                          @foreach ($brands as $key=>$value)
+                            @php $key +=1;@endphp
+                            @if($key < 6)
+                            <tr style="display: table-row;">
+                                <td>{{$key}}</td>
+                                <td><img src="{{ asset('/'.$value->logo) }}" alt="Gifts &amp; Crafts" class="category-img"></td>
+                                <td class="customer-name">{{$value->name }}</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>
+                                  <div class="form-check form-switch">
+                                    <input class="form-check-input brand-status" type="checkbox" role="switch" 
+                                    {{ $value->status == 1 ? 'checked' : '' }} data="{{ $value->uid }}">
+                                </div>
+                                </td>
+                                  <td>
+                                    <a class="btn action-btn download-action-btn me-2 bg-white" href="{{route('admin.brand.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
+                                      <a class="btn action-btn btn-delete"  href="{{ route('admin.brand.delete',$value->uid) }}" id="delete"><i class="fas fa-trash-can"></i></a>
+                                  </td>
+                            </tr>
+                            @else
+                            <!-- These rows will be hidden by default -->
+                            <tr class="hidden-row" style="display: none;">
+                                <td>{{$key}}</td>
+                                <td><img src="{{ asset('/'.$value->logo) }}" alt="Gifts &amp; Crafts" class="category-img"></td>
+                                <td class="customer-name">total</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>
+                                  <div class="form-check form-switch">
+                                    <input class="form-check-input brand-status" type="checkbox" role="switch" 
+                                    {{ $value->status == 1 ? 'checked' : '' }} data="{{ $value->uid }}">
+                                   </div>
+                                </td>
+                                <td>
+                                    <a class="btn action-btn download-action-btn me-2 bg-white" href="{{route('admin.brand.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
+                                    <a class="btn action-btn btn-delete"  href="{{ route('admin.brand.delete',$value->uid) }}" id="delete"><i class="fas fa-trash-can"></i></a>
+                                </td>
+                            </tr>
+                            @endif
+                          @endforeach
+                        @else 
+                        <tr class="">
+                          <td colspan="6" class="text-center">
+                              <img src="{{ asset('') }}backend/images/no-data.png" width="150" alt="No Data"> 
+                              <br>
+                              <span>No brand found</span>
+                          </td>
+                       </tr>
+                        @endif
 
-
-
-                            <td>{{$key++}}</td>
-                            <td><img src="{{ asset($value->logo) }}" alt="Gifts &amp; Crafts" class="category-img"></td>
-                            <td class="customer-name">{{$value->name['en'] }}</td>
-                            <td>0</td>
-                            <td>15</td>
-                            <td>
-                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox"
-                                        role="switch"></div>
-                            </td>
-                            <td>
-
-                                <a href="{{route('admin.brand.edit',$value->uid)}}"
-                                    class="btn action-btn download-action-btn me-2 bg-white">
-                                    <i class="fas fa-pen-to-square"></i>
-                                </a>
-
-                                {{-- <button class="btn action-btn download-action-btn me-2 bg-white">
-                                    <svg class="svg-inline--fa fa-pen-to-square" aria-hidden="true" focusable="false"
-                                        data-prefix="fas" data-icon="pen-to-square" role="img"
-                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                            d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L437.7 172.3 339.7 74.3 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z">
-                                        </path>
-                                    </svg>
-
-                                </button> --}}
-
-                                <form action="{{ route('admin.brand.delete', $value->uid) }}" method="POST"
-                                    style="display:inline-block;">
-                                    @csrf
-                                    <button type="submit" class="btn btn-sm btn-danger"
-                                        onclick="return confirm('Are you sure you want to delete this brand?');">
-                                        <i class="fas fa-trash-can"></i>
-                                    </button>
-                                </form>
-
-                                {{-- <button class="btn action-btn btn-delete">
-                                    <svg class="svg-inline--fa fa-trash-can" aria-hidden="true" focusable="false"
-                                        data-prefix="fas" data-icon="trash-can" role="img"
-                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg="">
-                                        <path fill="currentColor"
-                                            d="M135.2 17.7C140.6 6.8 151.7 0 163.8 0L284.2 0c12.1 0 23.2 6.8 28.6 17.7L320 32l96 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 7.2-14.3zM32 128l384 0 0 320c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-320zm96 64c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16zm96 0c-8.8 0-16 7.2-16 16l0 224c0 8.8 7.2 16 16 16s16-7.2 16-16l0-224c0-8.8-7.2-16-16-16z">
-                                        </path>
-                                    </svg>
-
-                                </button> --}}
-                            </td>
-
-                        </tr>
-                        @endforeach
-
-
-                        <!-- These rows will be hidden by default -->
-
+                        
                     </tbody>
                 </table>
             </div>
@@ -247,32 +215,77 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js" ></script>
 <script>
     $("#fromBrnad").validate({
-        rules: {
-            name: {
-                required: true,
-            },
-            logo_alt_text: {
-                required: true,
-            },
-            logo: {
-                required: true,
-            },
+    rules: {
+        name: {
+            required: true,
         },
-        messages: {
-            name: {
-                required: "Brand name is required!",
-            },
-            logo_alt_text: {
-                required: "Logo Alt Text is required!",
-            },
-            logo: {
-                required: "Logo file is required!",
-            },
+        logo_alt_text: {
+            required: true,
         },
-        submitHandler: function(form) {
-            form.submit();
+        logo_file: {
+            required: true,              
+            extension: "jpg|jpeg|png|gif|webp",
         }
+    },
+    messages: {
+        name: {
+            required: "Brand name is required!",
+        },
+        logo_alt_text: {
+            required: "Logo Alt Text is required!",
+        },
+        logo_file: {
+            required: "Please upload a logo!",
+            extension: "Only JPG, JPEG, PNG, GIF or WEBP files are allowed!"
+        }
+    },
+    errorElement: 'span',
+    errorClass: 'text-danger',
+    errorPlacement: function(error, element) {
+        if (element.attr("name") === "name") {
+            error.appendTo("#nameError");
+        } else if (element.attr("name") === "logo_alt_text") {
+            error.appendTo("#logoAltError");
+        }  else if (element.attr("name") === "logo_file") {
+            error.appendTo("#logoError");
+        } else {
+            error.insertAfter(element);
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
+
+// Update Status 
+$(document).ready(function() {
+    $('.brand-status').change(function() {
+        let checkbox = $(this);
+        let brandId = checkbox.attr('data');
+        let status = checkbox.is(':checked') ? 1 : 2;
+        console.log(brandId)
+        $.ajax({
+            url: '/brand/status/' + brandId,
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                status: status
+            },
+            success: function(response) {
+                if(response.success) {
+                    toastr.success(response.message);
+                } else {
+                  checkbox.prop('checked', !checkbox.is(':checked'));
+                    toastr.error('Failed to update status!');
+                }
+            },
+            error: function() {
+              checkbox.prop('checked', !checkbox.is(':checked'));
+                toastr.error('Something went wrong!');
+            }
+        });
     });
+});
     document.addEventListener('DOMContentLoaded', function () {
           // Translations: English, Bangla, Hindi, Arabic
           const translations = {

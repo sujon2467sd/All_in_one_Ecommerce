@@ -34,126 +34,61 @@
                 </div>
             </div>
         </div>
-
-        {{-- success message start --}}
-        @if(Session::get('success'))
-        <div class="alert alert-success">
-            {{session::get('success')}}
-        </div>
-        @endif
-        {{-- sucess message end --}}
-
-        {{-- error message start --}}
-        @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
-        {{-- error message end --}}
-
-
         <!-- Add Brand Form Card -->
         <div class="card-custom">
+          <form method="POST" id="fromBrnad" action="{{ route('admin.brand.update',$brand->uid) }}" enctype="multipart/form-data">
+            @csrf
             <div class="row g-4">
+                
                 <!-- Left: inputs -->
                 <div class="col-lg-6">
-                    <form action="{{route('admin.brand.update', $brand->id)}}" method="POST" id="categoryForm"
-                        enctype="multipart/form-data">
-                        @csrf
-
                         <div class="mb-4">
                             <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
                                 data-translate-key="category_name_label">Brand Name* (EN)</label>
-
-                            <input type="text" name="name[en]" class="form-control"
-                                value="{{ old('name.en', $brand->name['en'] ?? '') }}">
+                            <input type="text" name="name" class="form-control"
+                                value="{{ $brand->name }}" placeholder="Ex: Apex">
+                            @error('name')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                            <span id="nameError"></span>
                         </div>
-
-                        <div class="mb-4">
-                            <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
-                                data-translate-key="category_name_label">Brand Name* (BN)</label>
-
-                            <input type="text" name="name[bn]" class="form-control"
-                                value="{{ old('name.bn', $brand->name['bn'] ?? '') }}">
-                        </div>
-
                         <div class="mb-4">
                             <label for="imagealt" class="form-label fw-medium"
                                 data-translate-key="set_imgalt_label">Image alt Text*</label>
                             <input type="text" name="logo_alt_text" class="form-control" id="imagealt"
-                                value="{{ old('logo_alt_text', $brand->logo_alt_text ?? '') }}"
-                                placeholder="Ex: Apex Brand" data-translate-key="new_imgalt_placeholder">
+                                placeholder="Ex: Apex Brand" data-translate-key="new_imgalt_placeholder" value="{{ $brand->logo_alt_text }}">
+                                @error('logo_alt_text')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                                <span id="logoAltError"></span>
                         </div>
-
-                        <div class="mb-4">
-                            <label for="imagealt" class="form-label fw-medium"
-                                data-translate-key="set_imgalt_label">Serial*</label>
-                            <select name="serial" id="" class="form-select">
-                                <option value="1" {{ $brand->serial == 1 ? 'selected' : '' }}>1</option>
-                                <option value="2" {{ $brand->serial == 2 ? 'selected' : '' }}>2</option>
-                                <option value="3" {{ $brand->serial == 3 ? 'selected' : '' }}>3</option>
-                                <option value="4" {{ $brand->serial == 4 ? 'selected' : '' }}>4</option>
-                                <option value="5" {{ $brand->serial == 5 ? 'selected' : '' }}>5</option>
-                                <option value="6" {{ $brand->serial == 6 ? 'selected' : '' }}>6</option>
-                                <option value="7" {{ $brand->serial == 7 ? 'selected' : '' }}>7</option>
-                                <option value="8" {{ $brand->serial == 8 ? 'selected' : '' }}>8</option>
-                                <option value="9" {{ $brand->serial == 9 ? 'selected' : '' }}>9</option>
-                                <option value="10" {{ $brand->serial == 10 ? 'selected' : '' }}>10</option>
-
-                            </select>
-                        </div>
-
-
-
                 </div>
 
                 <!-- Right: upload -->
                 <div class="col-lg-6">
-
-                    <div class="mb-4">
-                        <label for="status" class="form-label fw-medium">Status</label>
-                        <div class="form-check form-switch">
-                            <!-- Hidden field ensures "0" gets sent if switch is unchecked -->
-                            <input type="hidden" name="status" value="2">
-
-                            <input class="form-check-input" type="checkbox" id="status" name="status" value="1" {{
-                                $brand->status == 1 ? 'checked' : '' }}>
-                        </div>
-                    </div>
-
-
-                    <div class="mb-4">
-                        <label for="imagealt" class="form-label fw-medium"
-                            data-translate-key="set_imgalt_label">Top</label>
-                        <div class="form-check form-switch"><input class="form-check-input" type="checkbox"
-                                role="switch" value="2" name="top" id="top" {{ $brand->top==2 ? 'checked' : '' }}>
-                        </div>
-                    </div>
-
                     <div class="upload-panel">
                         <!-- Box -->
 
                         <div class="upload-box" id="uploadBox" title="Click to upload or drag &amp; drop">
-                            <input type="file" name="logo" id="imageInput">
-                            {{-- <input type="file" name="logo" id="imageInput" accept="image/jpeg,image/png,image/jpg"
-                                hidden=""> --}}
+                            <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg"
+                                hidden="">
                             <img id="previewImg" class="upload-preview" alt="preview">
                             <div class="upload-placeholder">
                                 <div class="upload-icons">
-                                    <img src="{{ asset($brand->logo) }}" alt="upload">
+                                    <img src="{{ asset(''.$brand->logo) }}" alt="upload">
                                 </div>
                                 <div class="hint">
                                     <span data-translate-key="click_to_upload" class="text-primary">Click to
                                         upload</span><br><span data-translate-key="drag_and_drop"
                                         class="text-secondary">or drag and drop</span>
                                 </div>
+                                
+                                @error('logo_file')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                                <span id="logoError"></span>
                             </div>
                         </div>
-
                         <!-- Aside -->
                         <div class="upload-aside">
                             <h6 data-translate-key="category_logo_label">Brand Logo</h6>
@@ -163,21 +98,327 @@
                                     x 500 px)</p>
                             </div>
                             <div class="d-flex gap-2">
-                                <button id="resetBtn" class="btn-reset px-3"
+                                <button id="resetBtn" type="button" class="btn-reset px-3"
                                     data-translate-key="reset_button">Reset</button>
-                                <button class="btn btn-primary px-3" data-translate-key="submit_button">Submit</button>
+                                <button class="btn btn-primary px-3" data-translate-key="submit_button">Update</button>
                             </div>
                         </div>
                     </div>
                 </div>
-                </form>
             </div>
+        </form>
         </div>
-
-
     </div>
 </section>
 <!-- Section End -->
+<script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js" ></script>
+<script>
+    $("#fromBrnad").validate({
+    rules: {
+        name: {
+            required: true,
+        },
+        logo_alt_text: {
+            required: true,
+        },
+        logo_file: {
+            required: true,              
+            extension: "jpg|jpeg|png|gif|webp",
+        }
+    },
+    messages: {
+        name: {
+            required: "Brand name is required!",
+        },
+        logo_alt_text: {
+            required: "Logo Alt Text is required!",
+        },
+        logo_file: {
+            required: "Please upload a logo!",
+            extension: "Only JPG, JPEG, PNG, GIF or WEBP files are allowed!"
+        }
+    },
+    errorElement: 'span',
+    errorClass: 'text-danger',
+    errorPlacement: function(error, element) {
+        if (element.attr("name") === "name") {
+            error.appendTo("#nameError");
+        } else if (element.attr("name") === "logo_alt_text") {
+            error.appendTo("#logoAltError");
+        }  else if (element.attr("name") === "logo_file") {
+            error.appendTo("#logoError");
+        } else {
+            error.insertAfter(element);
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
+
+    document.addEventListener('DOMContentLoaded', function () {
+          // Translations: English, Bangla, Hindi, Arabic
+          const translations = {
+            category_setup_title: {
+              en:"Brand Setup", bn:"ব্র্যান্ড সেটআপ", hi:"ब्रांड सेटअप", ar:"إعداد العلامة التجارية"
+            },
+            select_language: {
+              en:"Select language", bn:"ভাষা নির্বাচন করুন", hi:"भाषा चुनें", ar:"اختر اللغة"
+            },
+            category_name_label: {
+              en:"Brand Name*", bn:"ব্র্যান্ডের নাম*", hi:"ब्रांड का नाम*", ar:"اسم العلامة التجارية*"
+            },
+            new_category_placeholder: {
+              en:"Ex: Lux", bn:"উদাহরণ: লাক্স", hi:"उदाहरण: लक्स", ar:"مثال: لوكس"
+            },
+            set_imgalt_label: {
+              en:"Image alt Text*", bn:"ছবির বিকল্প টেক্সট*", hi:"छवि वैकल्पिक पाठ*", ar:"نص بديل للصورة*"
+            },
+            new_imgalt_placeholder: {
+              en:"Ex: Apex Brand", bn:"উদাহরণ: অ্যাপেক্স ব্র্যান্ড", hi:"उदाहरण: एपेक्स ब्रांड", ar:"مثال: العلامة التجارية Apex"
+            },
+            category_logo_label: {
+              en:"Brand Logo", bn:"ব্র্যান্ড লোগো", hi:"ब्रांड लोगो", ar:"شعار العلامة التجارية"
+            },
+            category_logo_upload: {
+              en:"Upload Image", bn:"ছবি আপলোড করুন", hi:"तस्विर अपलोड करना", ar:"تحميل الصورة"
+            },
+            click_to_upload: {
+              en:"Click to upload", bn:"আপলোড করতে ক্লিক করুন", hi:"अपलोड करने के लिए क्लिक करें", ar:"انقر للتحميل"
+            },
+            drag_and_drop: {
+              en:"or drag and drop", bn:"অথবা টেনে এনে রাখুন", hi:"या खींचकर छोड़ें", ar:"أو اسحب وأفلت"
+            },
+            upload_info: {
+              en:"JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1 (500 x 500 px)",
+              bn:"JPG, JPEG, PNG ছবির আকার: সর্বোচ্চ ২ MB অনুপাত ১:১ (৫০০ x ৫০০ পিক্সেল)",
+              hi:"JPG, JPEG, PNG छवि आकार: अधिकतम 2 MB, अनुपात 1:1 (500 x 500 px)",
+              ar:"حجم الصورة JPG وJPEG وPNG: بحد أقصى 2 ميجابايت بنسبة 1:1 (500 × 500 بكسل)"
+            },
+            reset_button:{ en:"Reset", bn:"রিসেট", hi:"रीसेट", ar:"إعادة تعيين" },
+            submit_button:{ en:"Submit", bn:"জমা দিন", hi:"सबमिट", ar:"إرسال" },
+            search_by_category_placeholder:{
+              en:"Search by Brand Name", bn:"ব্র্যান্ডের নাম দিয়ে খুঁজুন", hi:"ब्रांड नाम से खोजें", ar:"ابحث حسب اسم العلامة التجارية"
+            },
+            export_button:{ en:"Export", bn:"এক্সপোর্ট", hi:"एक्सपोर्ट", ar:"تصدير" },
+            th_id:{ en:"ID", bn:"আইডি", hi:"आईडी", ar:"المعرف" },
+            th_category_image:{ en:"Brand Logo", bn:"ব্র্যান্ড লোগো", hi:"ब्रांड लोगो", ar:"شعار العلامة التجارية" },
+            th_name:{ en:"Name", bn:"নাম", hi:"नाम", ar:"الاسم" },
+            th_priority:{ en:"Total Product", bn:"মোট পণ্য", hi:"कुल उत्पाद", ar:"إجمالي المنتج" },
+            th_home_category_status:{
+              en:"Total Order", bn:"মোট অর্ডার", hi:"कुल आदेश", ar:"إجمالي الطلبات"
+            },
+            th_home_status:{
+              en:"Status", bn:"স্ট্যাটাস", hi:"स्थिति", ar:"الحالة"
+            },
+            th_action:{ en:"Action", bn:"অ্যাকশন", hi:"ऐक्शन", ar:"إجراء" }
+          };
+    
+          function setDir(lang){
+            const isRTL = (lang === 'ar');
+            document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+          }
+    
+          function translatePage(lang){
+            setDir(lang);
+            document.querySelectorAll('[data-translate-key]').forEach(el=>{
+              const key = el.dataset.translateKey;
+              const t = translations[key]?.[lang];
+              if (t){
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'){
+                  el.placeholder = t;
+                } else if (key === 'category_name_label'){
+                  el.innerHTML = `${t} (${lang.toUpperCase()})`;
+                } else {
+                  el.innerHTML = t;
+                }
+              }
+            });
+    
+            const active = document.querySelector(`.dropdown-item[data-lang="${lang}"]`);
+            if (active){
+              document.getElementById('selectedLanguage').textContent = active.dataset.langName;
+              document.getElementById('languageDropdownButton').textContent = active.dataset.langName;
+            }
+          }
+    
+          // Language selection
+          document.querySelectorAll('.dropdown-item[data-lang]').forEach(item=>{
+            item.addEventListener('click', (e)=>{
+              e.preventDefault();
+              const lang = item.dataset.lang;
+              localStorage.setItem('preferredLanguage', lang);
+              translatePage(lang);
+            });
+          });
+    
+          // On load set language
+          const saved = localStorage.getItem('preferredLanguage') || 'en';
+          translatePage('en');
+    
+          // IMAGE UPLOAD / DRAG & DROP / RESET
+            const box = document.getElementById('uploadBox');
+            const input = document.getElementById('imageInput');
+            const preview = document.getElementById('previewImg');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // click to open
+            box.addEventListener('click', () => input.click());
+
+            // drag & drop events
+            ['dragenter','dragover'].forEach(ev => {
+                box.addEventListener(ev, e => {
+                e.preventDefault(); e.stopPropagation();
+                box.classList.add('hover');
+                }, false);
+            });
+            ['dragleave','drop'].forEach(ev => {
+                box.addEventListener(ev, e => {
+                e.preventDefault(); e.stopPropagation();
+                box.classList.remove('hover');
+                }, false);
+            });
+            box.addEventListener('drop', e => {
+                const files = e.dataTransfer?.files;
+                if (files && files[0]) handleFile(files[0]);
+            });
+
+            // file input change
+            input.addEventListener('change', () => {
+                if (input.files && input.files[0]) handleFile(input.files[0]);
+            });
+
+            function handleFile(file){
+                // validate type
+                if (!/^image\/(jpe?g|png)$/i.test(file.type)) {
+                alert('Please select a JPG or PNG image.');
+                return;
+                }
+                // validate size (<= 2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                alert('Max file size is 2 MB.');
+                return;
+                }
+                const reader = new FileReader();
+                reader.onload = e => {
+                preview.src = e.target.result;
+                box.classList.add('has-image');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // reset
+            resetBtn.addEventListener('click', () => {
+                input.value = '';
+                preview.src = '';
+                box.classList.remove('has-image');
+            });
+
+            // ---------------------------Search functionality Start---------------------------
+            // See all button + hidden row search + page cache
+            const STORAGE_KEY = 'seeAllExpandedState';
+            const SEE_ALL_TEXT = 'See all <i class="fa fa-chevron-down"></i>';
+            const SEE_LESS_TEXT = 'Show less <i class="fa fa-chevron-up"></i>';
+
+            // Only these columns will be searched
+            const SEARCH_SELECTORS = [
+              '.order-id',           // order ID cell
+              '.customer-name', 
+              // '.order-code',
+              // 'td:nth-child(2)',   // example: second column
+            ];
+            const FALLBACK_TO_ALL_TDS = false; // set true to fall back to all cells if none of the selectors exist
+
+            const seeAllBtn = document.getElementById('seeAllBtn');
+            const ordersearchInput = document.getElementById('orderIdSearch');
+            const tableBody = document.getElementById('orderTableBody');
+            const searchBtn = document.querySelector('.search-input-group .btn');
+
+            const isExpanded = () => sessionStorage.getItem(STORAGE_KEY) === 'true';
+            const setExpanded = (val) => val
+              ? sessionStorage.setItem(STORAGE_KEY, 'true')
+              : sessionStorage.removeItem(STORAGE_KEY);
+
+            function updateSeeAllButton() {
+              if (!seeAllBtn) return;
+              seeAllBtn.innerHTML = isExpanded() ? SEE_LESS_TEXT : SEE_ALL_TEXT;
+            }
+
+            function getRowText(row) {
+              // Collect text only from specified selectors
+              let nodes = [];
+              SEARCH_SELECTORS.forEach(sel => {
+                nodes = nodes.concat(Array.from(row.querySelectorAll(sel)));
+              });
+
+              if (nodes.length === 0 && FALLBACK_TO_ALL_TDS) {
+                nodes = Array.from(row.querySelectorAll('td'));
+              }
+
+              return nodes
+                .map(n => (n.textContent || n.innerText || '').trim().toLowerCase())
+                .join(' ');
+            }
+
+            function applyRowVisibility() {
+              if (!tableBody) return;
+              const query = (ordersearchInput?.value || '').toLowerCase().trim();
+              const expanded = isExpanded();
+              const rows = tableBody.querySelectorAll('tr');
+
+              rows.forEach(row => {
+                const isHiddenRow = row.classList.contains('hidden-row');
+                const matches = query ? getRowText(row).includes(query) : true;
+
+                let show;
+                if (query) {
+                  // During search, show only matches (even if it was a hidden-row)
+                  show = matches;
+                } else {
+                  // No search → respect See All state
+                  show = !isHiddenRow || expanded;
+                }
+
+                row.style.display = show ? 'table-row' : 'none'; // force-visible when needed
+              });
+            }
+
+            // See All button
+            if (seeAllBtn) {
+              updateSeeAllButton();
+              seeAllBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                setExpanded(!isExpanded());
+                updateSeeAllButton();
+                applyRowVisibility();
+              });
+            }
+
+            // Search handlers
+            if (ordersearchInput) {
+              ordersearchInput.addEventListener('input', applyRowVisibility);
+              // Optional: ESC clears input
+              ordersearchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                  ordersearchInput.value = '';
+                  applyRowVisibility();
+                }
+              });
+            }
+            if (searchBtn) {
+              searchBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                applyRowVisibility();
+              });
+            }
+
+            // Initial render
+            applyRowVisibility();
+            // ---------------------------Search functionality ENd---------------------------
+    });
+</script>
 
 
 @endsection
