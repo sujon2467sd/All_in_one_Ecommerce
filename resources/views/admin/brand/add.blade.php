@@ -206,13 +206,13 @@
         },
         messages: {
             name: {
-                required: "Brand name is required",
+                required: "Brand name is required!",
             },
             logo_alt_text: {
-                required: "Logo Alt Text is required",
+                required: "Logo Alt Text is required!",
             },
             logo: {
-                required: "Logo file is required",
+                required: "Logo file is required!",
             },
         },
         submitHandler: function(form) {
