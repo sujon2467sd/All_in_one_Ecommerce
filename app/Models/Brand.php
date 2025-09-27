@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\HasUid;
 use Illuminate\Support\Str;
+
 class Brand extends Model
 {
     use HasUid;
+
     protected $fillable = [
         'uid',
         'generated_by',
@@ -19,6 +21,7 @@ class Brand extends Model
         'status',
         'top',
     ];
+
     protected static function booted()
     {
         static::creating(function ($brand) {
@@ -48,4 +51,3 @@ class Brand extends Model
         });
     }
 }
-

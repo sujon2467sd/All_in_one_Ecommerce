@@ -3,159 +3,159 @@
 {{--
 <!-- Section Start --> test --}}
 <section class="add_category">
-    <div class="container">
-        <!-- Header -->
-        <div class="header-title d-flex align-items-center gap-2 mb-4">
-            <img src="{{ asset('') }}backend/images/brand/brand.png" alt="category">
-            <span data-translate-key="category_setup_title">Brand Setup</span>
-        </div>
-
-        <!-- Language Selector -->
-        <div class="row">
-            <div class="col-lg-3">
-                <div class="lang-selector d-flex align-items-center gap-2 mb-4">
-                    <div class="dropdown">
-                        <button
-                            class="btn dropdown-toggle border-end border-top-0 border-bottom-0 border-start-0 rounded-0 fs-sm"
-                            type="button" id="languageDropdownButton" data-bs-toggle="dropdown" aria-expanded="false"
-                            data-translate-key="select_language">English (EN)</button>
-                        <ul class="dropdown-menu" aria-labelledby="languageDropdownButton">
-                            <li><a class="dropdown-item" href="#" data-lang="en" data-lang-name="English (EN)">English
-                                    (EN)</a></li>
-                            <li><a class="dropdown-item" href="#" data-lang="bn" data-lang-name="বাংলা (BN)">বাংলা
-                                    (BN)</a></li>
-                            <li><a class="dropdown-item" href="#" data-lang="hi" data-lang-name="हिन्दी (HI)">हिन्दी
-                                    (HI)</a></li>
-                            <li><a class="dropdown-item" href="#" data-lang="ar" data-lang-name="العربية (AR)">العربية
-                                    (AR)</a></li>
-                        </ul>
-                    </div>
-                    <button class="btn border-0 text-primary fs-sm" id="selectedLanguage">English (EN)</button>
-                </div>
-            </div>
-        </div>
-        <!-- Add Brand Form Card -->
-        <div class="card-custom">
-          <form method="POST" id="fromBrnad" action="{{ route('admin.brand.update',$brand->uid) }}" enctype="multipart/form-data">
-            @csrf
-            <div class="row g-4">
-                
-                <!-- Left: inputs -->
-                <div class="col-lg-6">
-                        <div class="mb-4">
-                            <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
-                                data-translate-key="category_name_label">Brand Name* (EN)</label>
-                            <input type="text" name="name" class="form-control"
-                                value="{{ $brand->name }}" placeholder="Ex: Apex">
-                            @error('name')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                            <span id="nameError"></span>
-                        </div>
-                        <div class="mb-4">
-                            <label for="imagealt" class="form-label fw-medium"
-                                data-translate-key="set_imgalt_label">Image alt Text*</label>
-                            <input type="text" name="logo_alt_text" class="form-control" id="imagealt"
-                                placeholder="Ex: Apex Brand" data-translate-key="new_imgalt_placeholder" value="{{ $brand->logo_alt_text }}">
-                                @error('logo_alt_text')
-                                    <span class="text-danger">{{ $message }}</span>
-                                @enderror
-                                <span id="logoAltError"></span>
-                        </div>
-                </div>
-
-                <!-- Right: upload -->
-                <div class="col-lg-6">
-                    <div class="upload-panel">
-                        <!-- Box -->
-
-                        <div class="upload-box" id="uploadBox" title="Click to upload or drag &amp; drop">
-                            <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg"
-                                hidden="">
-                            <img id="previewImg" class="upload-preview" alt="preview">
-                            <div class="upload-placeholder">
-                                <div class="upload-icons">
-                                    <img src="{{ asset(''.$brand->logo) }}" alt="upload">
-                                </div>
-                                <div class="hint">
-                                    <span data-translate-key="click_to_upload" class="text-primary">Click to
-                                        upload</span><br><span data-translate-key="drag_and_drop"
-                                        class="text-secondary">or drag and drop</span>
-                                </div>
-                                
-                                @error('logo_file')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                                <span id="logoError"></span>
-                            </div>
-                        </div>
-                        <!-- Aside -->
-                        <div class="upload-aside">
-                            <h6 data-translate-key="category_logo_label">Brand Logo</h6>
-                            <p data-translate-key="category_logo_upload">Upload Image</p>
-                            <div class="help">
-                                <p data-translate-key="upload_info">JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1 (500
-                                    x 500 px)</p>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button id="resetBtn" type="button" class="btn-reset px-3"
-                                    data-translate-key="reset_button">Reset</button>
-                                <button class="btn btn-primary px-3" data-translate-key="submit_button">Update</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </form>
-        </div>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-title d-flex align-items-center gap-2 mb-4">
+      <img src="{{ asset('') }}backend/images/brand/brand.png" alt="category">
+      <span data-translate-key="category_setup_title">Brand Setup</span>
     </div>
+
+    <!-- Language Selector -->
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="lang-selector d-flex align-items-center gap-2 mb-4">
+          <div class="dropdown">
+            <button class="btn dropdown-toggle border-end border-top-0 border-bottom-0 border-start-0 rounded-0 fs-sm"
+              type="button" id="languageDropdownButton" data-bs-toggle="dropdown" aria-expanded="false"
+              data-translate-key="select_language">English (EN)</button>
+            <ul class="dropdown-menu" aria-labelledby="languageDropdownButton">
+              <li><a class="dropdown-item" href="#" data-lang="en" data-lang-name="English (EN)">English
+                  (EN)</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="bn" data-lang-name="বাংলা (BN)">বাংলা
+                  (BN)</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="hi" data-lang-name="हिन्दी (HI)">हिन्दी
+                  (HI)</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="ar" data-lang-name="العربية (AR)">العربية
+                  (AR)</a></li>
+            </ul>
+          </div>
+          <button class="btn border-0 text-primary fs-sm" id="selectedLanguage">English (EN)</button>
+        </div>
+      </div>
+    </div>
+    <!-- Add Brand Form Card -->
+    <div class="card-custom">
+      <form method="POST" id="fromBrnad" action="{{ route('admin.brand.update',$brand->uid) }}"
+        enctype="multipart/form-data">
+        @csrf
+        <div class="row g-4">
+
+          <!-- Left: inputs -->
+          <div class="col-lg-6">
+            <div class="mb-4">
+              <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
+                data-translate-key="category_name_label">Brand Name* (EN)</label>
+              <input type="text" name="name" class="form-control" value="{{ $brand->name }}" placeholder="Ex: Apex">
+              @error('name')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+              <span id="nameError"></span>
+            </div>
+            <div class="mb-4">
+              <label for="imagealt" class="form-label fw-medium" data-translate-key="set_imgalt_label">Image alt
+                Text*</label>
+              <input type="text" name="logo_alt_text" class="form-control" id="imagealt" placeholder="Ex: Apex Brand"
+                data-translate-key="new_imgalt_placeholder" value="{{ $brand->logo_alt_text }}">
+              @error('logo_alt_text')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+              <span id="logoAltError"></span>
+            </div>
+          </div>
+
+          <!-- Right: upload -->
+          <div class="col-lg-6">
+            <div class="upload-panel">
+              <!-- Box -->
+
+              <div class="upload-box" id="uploadBox" title="Click to upload or drag &amp; drop">
+                <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg" hidden="">
+                <img id="previewImg" class="upload-preview" alt="preview">
+                <div class="upload-placeholder">
+                  <div class="upload-icons">
+                    <img src="{{ asset(''.$brand->logo) }}" alt="upload">
+                  </div>
+                  <div class="hint">
+                    <span data-translate-key="click_to_upload" class="text-primary">Click to
+                      upload</span><br><span data-translate-key="drag_and_drop" class="text-secondary">or drag and
+                      drop</span>
+                  </div>
+
+                  @error('logo_file')
+                  <small class="text-danger">{{ $message }}</small>
+                  @enderror
+                  <span id="logoError"></span>
+                </div>
+              </div>
+              <!-- Aside -->
+              <div class="upload-aside">
+                <h6 data-translate-key="category_logo_label">Brand Logo</h6>
+                <p data-translate-key="category_logo_upload">Upload Image</p>
+                <div class="help">
+                  <p data-translate-key="upload_info">JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1 (500
+                    x 500 px)</p>
+                </div>
+                <div class="d-flex gap-2">
+                  <button id="resetBtn" type="button" class="btn-reset px-3"
+                    data-translate-key="reset_button">Reset</button>
+                  <button class="btn btn-primary px-3" data-translate-key="submit_button">Update</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 </section>
 <!-- Section End -->
 <script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js" ></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
 <script>
-    $("#fromBrnad").validate({
-    rules: {
-        name: {
-            required: true,
+  $("#fromBrnad").validate({
+        rules: {
+            name: {
+                required: true,
+            },
+            logo_alt_text: {
+                required: true,
+            },
+            logo_file: {
+                required: true,              
+                extension: "jpg|jpeg|png|gif|webp",
+            }
         },
-        logo_alt_text: {
-            required: true,
+
+        messages: {
+            name: {
+                required: "Brand name is required!",
+            },
+            logo_alt_text: {
+                required: "Logo Alt Text is required!",
+            },
+            logo_file: {
+                required: "Please upload a logo!",
+                extension: "Only JPG, JPEG, PNG, GIF or WEBP files are allowed!"
+            }
         },
-        logo_file: {
-            required: true,              
-            extension: "jpg|jpeg|png|gif|webp",
+        
+        errorElement: 'span',
+        errorClass: 'text-danger',
+        errorPlacement: function(error, element) {
+            if (element.attr("name") === "name") {
+                error.appendTo("#nameError");
+            } else if (element.attr("name") === "logo_alt_text") {
+                error.appendTo("#logoAltError");
+            }  else if (element.attr("name") === "logo_file") {
+                error.appendTo("#logoError");
+            } else {
+                error.insertAfter(element);
+            }
+        },
+        submitHandler: function(form) {
+            form.submit();
         }
-    },
-    messages: {
-        name: {
-            required: "Brand name is required!",
-        },
-        logo_alt_text: {
-            required: "Logo Alt Text is required!",
-        },
-        logo_file: {
-            required: "Please upload a logo!",
-            extension: "Only JPG, JPEG, PNG, GIF or WEBP files are allowed!"
-        }
-    },
-    errorElement: 'span',
-    errorClass: 'text-danger',
-    errorPlacement: function(error, element) {
-        if (element.attr("name") === "name") {
-            error.appendTo("#nameError");
-        } else if (element.attr("name") === "logo_alt_text") {
-            error.appendTo("#logoAltError");
-        }  else if (element.attr("name") === "logo_file") {
-            error.appendTo("#logoError");
-        } else {
-            error.insertAfter(element);
-        }
-    },
-    submitHandler: function(form) {
-        form.submit();
-    }
-});
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
           // Translations: English, Bangla, Hindi, Arabic

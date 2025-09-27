@@ -1,0 +1,310 @@
+@extends('master')
+@section('adminSection')
+
+
+<!-- Category List Card -->
+
+<div class="card-custom">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <h2 class="list-header m-0 fs-lg fw-semibold"><span data-translate-key="category_list_title">Category
+                List</span><sup>2</sup></h2>
+        <div class="d-flex gap-3 category-list">
+            <div class="input-group search-input-group">
+                <input type="text" class="form-control" placeholder="Search by category" id="categorySearchInput"
+                    data-translate-key="search_by_category_placeholder">
+                <button class="btn" type="button"><i class="fas fa-search"></i></button>
+            </div>
+            <button class="btn btn-export px-4">
+                <img src="{{ asset('') }}backend/images/export.png" alt="Export Icon">
+                <span data-translate-key="export_button">Export</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+
+                    <th data-translate-key="th_id">ID</th>
+                    <th data-translate-key="th_category_image">Category Image</th>
+                    <th data-translate-key="th_name">Name</th>
+                    <th data-translate-key="th_priority">Priority</th>
+                    <th data-translate-key="th_home_category_status">Home Category Status</th>
+                    <th data-translate-key="th_action">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="categoryTableBody">
+                @if($categories->count()>0)
+
+                @foreach ($categories as $key=>$value)
+                @php $key +=1;@endphp
+                @if($key < 6) <tr style="display: table-row;">
+                    <tr>
+                        <td>{{$key}}</td>
+                        <td><img src="{{ asset($value->logo) }}" alt="Gifts & Crafts" class="category-img">
+                        </td>
+                        <td class="category-name">{{ $value->name['en'] }}</td>
+                        <td>{{$value->serial}}</td>
+
+                        <td>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input category-status" type="checkbox" role="switch" {{
+                                    $value->status == 1 ?
+                                'checked' : '' }} data="{{ $value->uid }}">
+                            </div>
+                        </td>
+
+                        <td>
+                            <a class="btn action-btn download-action-btn me-2 bg-white"
+                                href="{{route('category.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
+
+                            <a class="btn action-btn btn-delete" href="{{ route('category.destroy',$value->uid) }}"
+                                id="delete"><i class="fas fa-trash-can"></i></a>
+
+                        </td>
+                    </tr>
+                    @endif
+                    @endforeach
+                    @else
+                    <tr class="">
+                        <td colspan="6" class="text-center">
+                            <img src="{{ asset('') }}backend/images/no-data.png" width="150" alt="No Data">
+                            <br>
+                            <span>No brand found</span>
+                        </td>
+                    </tr>
+                    @endif
+
+
+                    <!-- Add more rows as needed -->
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+</section>
+
+
+
+
+<!-- Section End -->
+<script src="{{ asset('') }}backend/js/vendor/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
+
+
+<script>
+    // Update Status 
+$(document).ready(function() {
+    $('.category-status').change(function() {
+        let checkbox = $(this);
+        let categoryId = checkbox.attr('data');
+        let status = checkbox.is(':checked') ? 1 : 0;
+        console.log(categoryId)
+        $.ajax({
+            url: '/category/status/' + categoryId,
+            type: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                status: status
+            },
+            success: function(response) {
+                if(response.success) {
+                    toastr.success(response.message);
+
+                } else {
+                  checkbox.prop('checked', !checkbox.is(':checked'));
+                    toastr.error('Failed to update status!');
+                }
+            },
+            error: function() {
+              checkbox.prop('checked', !checkbox.is(':checked'));
+                toastr.error('Something went wrong!');
+            }
+        });
+    });
+});
+
+
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // Translations: English, Bangla, Hindi, Arabic
+      const translations = {
+        category_setup_title: {
+          en: "Category Setup", bn: "ক্যাটাগরি সেটআপ", hi: "श्रेणी सेटअप", ar: "إعداد الفئة"
+        },
+        select_language: {
+          en: "Select language", bn: "ভাষা নির্বাচন করুন", hi: "भाषा चुनें", ar: "اختر اللغة"
+        },
+        category_name_label: {
+          en: "Category Name*", bn: "ক্যাটাগরির নাম*", hi: "श्रेणी का नाम*", ar: "اسم الفئة*"
+        },
+        new_category_placeholder: {
+          en: "New Category", bn: "নতুন ক্যাটাগরি", hi: "नई श्रेणी", ar: "فئة جديدة"
+        },
+        set_priority_label: {
+          en: "Priority", bn: "অগ্রাধিকার", hi: "प्राथमिकता", ar: "أولوية"
+        },
+        set_priority_label1: {
+          en: "Set Priority", bn: "অগ্রাধিকার সেট করুন", hi: "प्राथमिकता सेट करें", ar: "تعيين الأولوية"
+        },
+        category_logo_label: {
+          en: "Category Logo", bn: "ক্যাটাগরি লোগো", hi: "श्रेणी लोगो", ar: "شعار الفئة"
+        },
+        category_logo_upload: {
+          en: "Upload Image", bn: "ছবি আপলোড করুন", hi: "तस्विर अपलोड करना", ar: "تحميل الصورة"
+        },
+        click_to_upload: {
+          en: "Click to upload", bn: "আপলোড করতে ক্লিক করুন", hi: "अपलोड करने के लिए क्लिक करें", ar: "انقر للتحميل"
+        },
+        drag_and_drop: {
+          en: "or drag and drop", bn: "অথবা টেনে এনে রাখুন", hi: "या खींचकर छोड़ें", ar: "أو اسحب وأفلت"
+        },
+        upload_info: {
+          en: "JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1 (500 x 500 px)",
+          bn: "JPG, JPEG, PNG ছবির আকার: সর্বোচ্চ ২ MB অনুপাত ১:১ (৫০০ x ৫০০ পিক্সেল)",
+          hi: "JPG, JPEG, PNG छवि आकार: अधिकतम 2 MB, अनुपात 1:1 (500 x 500 px)",
+          ar: "حجم الصورة JPG وJPEG وPNG: بحد أقصى 2 ميجابايت بنسبة 1:1 (500 × 500 بكسل)"
+        },
+        reset_button: { en: "Reset", bn: "রিসেট", hi: "रीसेट", ar: "إعادة تعيين" },
+        submit_button: { en: "Submit", bn: "জমা দিন", hi: "सबमिट", ar: "إرسال" },
+        category_list_title: { en: "Category List", bn: "ক্যাটাগরি তালিকা", hi: "श्रेणी सूची", ar: "قائمة الفئات" },
+        search_by_category_placeholder: {
+          en: "Search by category", bn: "ক্যাটাগরি দিয়ে খুঁজুন", hi: "श्रेणी से खोजें", ar: "ابحث حسب الفئة"
+        },
+        export_button: { en: "Export", bn: "এক্সপোর্ট", hi: "एक्सपोर्ट", ar: "تصدير" },
+        th_id: { en: "ID", bn: "আইডি", hi: "आईडी", ar: "المعرف" },
+        th_category_image: { en: "Category Image", bn: "ক্যাটাগরির ছবি", hi: "श्रेणी की छवि", ar: "صورة الفئة" },
+        th_name: { en: "Name", bn: "নাম", hi: "नाम", ar: "الاسم" },
+        th_priority: { en: "Priority", bn: "অগ্রাধিকার", hi: "प्राथमिकता", ar: "الأولوية" },
+        th_home_category_status: {
+          en: "Home Category Status", bn: "হোম ক্যাটাগরি স্ট্যাটাস", hi: "होम श्रेणी स्थिति", ar: "حالة فئة الصفحة الرئيسية"
+        },
+        th_action: { en: "Action", bn: "অ্যাকশন", hi: "ऐक्शन", ar: "إجراء" }
+      };
+
+      function setDir(lang) {
+        const isRTL = (lang === 'ar');
+        document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+        document.documentElement.lang = lang;
+      }
+
+      function translatePage(lang) {
+        setDir(lang);
+        document.querySelectorAll('[data-translate-key]').forEach(el => {
+          const key = el.dataset.translateKey;
+          const t = translations[key]?.[lang];
+          if (t) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+              el.placeholder = t;
+            } else if (key === 'category_name_label') {
+              el.innerHTML = `${t} (${lang.toUpperCase()})`;
+            } else {
+              el.innerHTML = t;
+            }
+          }
+        });
+
+        const active = document.querySelector(`.dropdown-item[data-lang="${lang}"]`);
+        if (active) {
+          document.getElementById('selectedLanguage').textContent = active.dataset.langName;
+          document.getElementById('languageDropdownButton').textContent = active.dataset.langName;
+        }
+      }
+
+      // Language selection
+      document.querySelectorAll('.dropdown-item[data-lang]').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          const lang = item.dataset.lang;
+          localStorage.setItem('preferredLanguage', lang);
+          translatePage(lang);
+        });
+      });
+
+      // On load set language
+      const saved = localStorage.getItem('preferredLanguage') || 'en';
+      translatePage('en');
+
+      // IMAGE UPLOAD / DRAG & DROP / RESET
+      const box = document.getElementById('uploadBox');
+      const input = document.getElementById('imageInput');
+      const preview = document.getElementById('previewImg');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // click to open
+      box.addEventListener('click', () => input.click());
+
+      // drag & drop events
+      ['dragenter', 'dragover'].forEach(ev => {
+        box.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation();
+          box.classList.add('hover');
+        }, false);
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        box.addEventListener(ev, e => {
+          e.preventDefault(); e.stopPropagation();
+          box.classList.remove('hover');
+        }, false);
+      });
+      box.addEventListener('drop', e => {
+        const files = e.dataTransfer?.files;
+        if (files && files[0]) handleFile(files[0]);
+      });
+
+      // file input change
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) handleFile(input.files[0]);
+      });
+
+      function handleFile(file) {
+        // validate type
+        if (!/^image\/(jpe?g|png)$/i.test(file.type)) {
+          alert('Please select a JPG or PNG image.');
+          return;
+        }
+        // validate size (<= 2MB)
+        if (file.size > 2 * 1024 * 1024) {
+          alert('Max file size is 2 MB.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          preview.src = e.target.result;
+          box.classList.add('has-image');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // reset
+      resetBtn.addEventListener('click', () => {
+        input.value = '';
+        preview.src = '';
+        box.classList.remove('has-image');
+      });
+
+      // SEARCH BY CATEGORY NAME
+      const searchInput = document.getElementById('categorySearchInput');
+      const tableBody = document.getElementById('categoryTableBody');
+      const rows = tableBody.getElementsByTagName('tr');
+
+      searchInput.addEventListener('keyup', function () {
+        const q = searchInput.value.toLowerCase();
+        for (let row of rows) {
+          const name = row.querySelector('.category-name')?.textContent.toLowerCase() || '';
+          row.style.display = name.includes(q) ? '' : 'none';
+        }
+      });
+    });
+</script>
+
+
+{{-- before --}}
+
+
+<!-- Category List Card End -->
+@endsection
+<!-- Category Section End -->

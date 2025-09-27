@@ -16,7 +16,7 @@ class BrandController extends Controller
      */
     public function list()
     {
-        $brands= Brand::latest()->get();
+        $brands = Brand::latest()->get();
         return view('admin.brand.list', compact('brands'));
     }
 
@@ -25,7 +25,7 @@ class BrandController extends Controller
      */
     public function create()
     {
-        $brands= Brand::latest()->get();
+        $brands = Brand::latest()->get();
         return view('admin.brand.add', compact('brands'));
     }
 
@@ -34,31 +34,32 @@ class BrandController extends Controller
      */
     public function store(Request $request)
     {
-            // Validation
-            $request->validate([
-                'name' => 'required|string',
-                'logo_file' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-                'logo_alt_text' => 'required|string|max:120',
-            ]);
-            // Image Upload
-            $logoPath = null;
-            if ($request->hasFile('logo_file')) {
-                $file = $request->file('logo_file');
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $file->move(public_path('uploads/images/brand'), $filename);
-                $logoPath = 'uploads/images/brand/' . $filename;
-            }
-            Brand::create([
-                'generated_by' => Auth::user()->id ?? null,
-                'name' => $request->name,
-                'logo' => $logoPath,
-                'logo_alt_text' => $request->logo_alt_text,
-            ]);
-            $notification = array(
-                'message' => 'Brand Inserted Successfully',
-                'alert-type' => 'success',
-            );
-            return back()->with($notification);
+        // Validation
+        $request->validate([
+            'name' => 'required|string',
+            'logo_file' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'logo_alt_text' => 'required|string|max:120',
+        ]);
+
+        // Image Upload
+        $logoPath = null;
+        if ($request->hasFile('logo_file')) {
+            $file = $request->file('logo_file');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/images/brand'), $filename);
+            $logoPath = 'uploads/images/brand/' . $filename;
+        }
+        Brand::create([
+            'generated_by' => Auth::user()->id ?? null,
+            'name' => $request->name,
+            'logo' => $logoPath,
+            'logo_alt_text' => $request->logo_alt_text,
+        ]);
+        $notification = array(
+            'message' => 'Brand Inserted Successfully',
+            'alert-type' => 'success',
+        );
+        return back()->with($notification);
     }
 
 
@@ -67,7 +68,7 @@ class BrandController extends Controller
      */
     public function edit(string $id)
     {
-        $brand= Brand::where('uid',$id)->firstOrFail();
+        $brand = Brand::where('uid', $id)->firstOrFail();
         return view('admin.brand.edit', compact('brand'));
     }
 
@@ -132,11 +133,12 @@ class BrandController extends Controller
             'alert-type' => 'success',
         ]);
     }
+
     public function updateStatus(Request $request, $id)
     {
         try {
             $brand = Brand::where('uid', $id)->firstOrFail();
-            $brand->status = $request->status; 
+            $brand->status = $request->status;
             $brand->save();
 
             return response()->json([
@@ -145,7 +147,7 @@ class BrandController extends Controller
                 'message' => 'Brand status updated successfully!'
             ]);
         } catch (\Exception $e) {
-            Log::error('Brand status update failed: '.$e->getMessage());
+            Log::error('Brand status update failed: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
                 'message' => 'Something went wrong!'

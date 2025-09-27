@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\CategoryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('admin/login', [AdminController::class, 'login'])
@@ -47,4 +48,9 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/brand/delete/{uid}', 'destroy')->name('admin.brand.delete');
         Route::post('/brand/status/{uid}', 'updateStatus');
     });
+    // End Brand
+
+    //category
+    Route::resource('category', CategoryController::class);
+    Route::post('/category/status/{uid}', [CategoryController::class, 'updateStatus']);
 });
