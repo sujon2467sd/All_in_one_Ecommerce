@@ -2,90 +2,147 @@
 @section('adminSection')
 
 
-<!-- Category List Card -->
 
-<div class="card-custom">
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-        <h2 class="list-header m-0 fs-lg fw-semibold"><span data-translate-key="category_list_title">Category
-                List</span><sup>2</sup></h2>
-        <div class="d-flex gap-3 category-list">
-            <div class="input-group search-input-group">
-                <input type="text" class="form-control" placeholder="Search by category" id="categorySearchInput"
-                    data-translate-key="search_by_category_placeholder">
-                <button class="btn" type="button"><i class="fas fa-search"></i></button>
-            </div>
-            <button class="btn btn-export px-4">
-                <img src="{{ asset('') }}backend/images/export.png" alt="Export Icon">
-                <span data-translate-key="export_button">Export</span>
+
+<!-- Category Section Start -->
+<section class="add_category">
+  <div class="container">
+    <!-- Header -->
+    <div class="header-title d-flex align-items-center gap-2 mb-4">
+      <img src="{{ asset('') }}backend/images/category/category.png" alt="category">
+      <span data-translate-key="category_setup_title">Category List</span>
+    </div>
+
+    {{-- src="{{ asset('') }}backend/images/ --}}
+
+    <!-- Language Selector -->
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="lang-selector d-flex align-items-center gap-2 mb-4">
+          <div class="dropdown">
+            <button class="btn dropdown-toggle border-end border-top-0 border-bottom-0 border-start-0 rounded-0 fs-sm"
+              type="button" id="languageDropdownButton" data-bs-toggle="dropdown" aria-expanded="false"
+              data-translate-key="select_language">
+              Select language
             </button>
+            <ul class="dropdown-menu" aria-labelledby="languageDropdownButton">
+              <li><a class="dropdown-item" href="#" data-lang="en" data-lang-name="English (EN)">English
+                  (EN)</a>
+              </li>
+              <li><a class="dropdown-item" href="#" data-lang="bn" data-lang-name="বাংলা (BN)">বাংলা
+                  (BN)</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="hi" data-lang-name="हिन्दी (HI)">हिन्दी
+                  (HI)</a>
+              </li>
+              <li><a class="dropdown-item" href="#" data-lang="ar" data-lang-name="العربية (AR)">العربية
+                  (AR)</a>
+              </li>
+            </ul>
+          </div>
+          <button class="btn border-0 text-primary fs-sm" id="selectedLanguage">English (EN)</button>
         </div>
+      </div>
     </div>
 
-    <div class="table-responsive">
+
+
+    <!-- Category List Card -->
+    <div class="card-custom">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <h2 class="list-header m-0 fs-lg fw-semibold"><span data-translate-key="category_list_title">Category
+            List</span><sup>{{$category_count}}</sup></h2>
+        <div class="d-flex gap-3 category-list">
+          <div class="input-group search-input-group">
+            <input type="text" class="form-control" placeholder="Search by category" id="categorySearchInput"
+              data-translate-key="search_by_category_placeholder">
+            <button class="btn" type="button"><i class="fas fa-search"></i></button>
+          </div>
+          <button class="btn btn-export px-4">
+            <img src="{{ asset('') }}backend/images/export.png" alt="Export Icon">
+            <span data-translate-key="export_button">Export</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
         <table class="table align-middle">
-            <thead>
-                <tr>
+          <thead>
+            <tr>
 
-                    <th data-translate-key="th_id">ID</th>
-                    <th data-translate-key="th_category_image">Category Image</th>
-                    <th data-translate-key="th_name">Name</th>
-                    <th data-translate-key="th_priority">Priority</th>
-                    <th data-translate-key="th_home_category_status">Home Category Status</th>
-                    <th data-translate-key="th_action">Action</th>
-                </tr>
-            </thead>
+              <th data-translate-key="th_id">ID</th>
+              <th data-translate-key="th_category_image">Category Image</th>
+              <th data-translate-key="th_name">Name</th>
+              <th data-translate-key="th_priority">Priority</th>
+              <th data-translate-key="th_home_category_status">Home Category Status</th>
+              <th data-translate-key="th_action">Action</th>
 
-            <tbody id="categoryTableBody">
-                @if($categories->count()>0)
+            </tr>
 
-                @foreach ($categories as $key=>$value)
-                @php $key +=1;@endphp
-                @if($key < 6) <tr style="display: table-row;">
-                    <tr>
-                        <td>{{$key}}</td>
-                        <td><img src="{{ asset($value->logo) }}" alt="Gifts & Crafts" class="category-img">
-                        </td>
-                        <td class="category-name">{{ $value->name['en'] }}</td>
-                        <td>{{$value->serial}}</td>
+          </thead>
 
-                        <td>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input category-status" type="checkbox" role="switch" {{
-                                    $value->status == 1 ?
-                                'checked' : '' }} data="{{ $value->uid }}">
-                            </div>
-                        </td>
+          <tbody id="categoryTableBody">
+            @if($categories->count()>0)
 
-                        <td>
-                            <a class="btn action-btn download-action-btn me-2 bg-white"
-                                href="{{route('category.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
+            @foreach ($categories as $key=>$value)
+            @php $key +=1;@endphp
+            @if($key < 6) <tr style="display: table-row;">
+              <tr>
+                <td>{{$key}}</td>
+                <td><img src="{{ asset($value->logo) }}" alt="Gifts & Crafts" class="category-img">
+                </td>
+                <td class="category-name">{{ $value->name['en'] }}</td>
+                <td>{{$value->serial}}</td>
 
-                            <a class="btn action-btn btn-delete" href="{{ route('category.destroy',$value->uid) }}"
-                                id="delete"><i class="fas fa-trash-can"></i></a>
-
-                        </td>
-                    </tr>
-                    @endif
-                    @endforeach
-                    @else
-                    <tr class="">
-                        <td colspan="6" class="text-center">
-                            <img src="{{ asset('') }}backend/images/no-data.png" width="150" alt="No Data">
-                            <br>
-                            <span>No brand found</span>
-                        </td>
-                    </tr>
-                    @endif
+                <td>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input category-status" type="checkbox" role="switch" {{ $value->status == 1
+                    ? 'checked' : '' }} data="{{ $value->uid }}">
+                  </div>
+                </td>
 
 
-                    <!-- Add more rows as needed -->
-            </tbody>
+                <td>
+                  <a class="btn action-btn download-action-btn me-2 bg-white"
+                    href="{{route('category.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
+
+                  {{-- <a class="btn action-btn btn-delete" href="{{ route('category.destroy',$value->uid) }}"
+                    id="delete"><i class="fas fa-trash-can"></i></a> --}}
+
+                  <a href="javascript:void(0);"
+                    onclick="event.preventDefault(); document.getElementById('delete-form-{{ $value->uid }}').submit();"
+                    class="btn action-btn btn-delete">
+                    <i class="fas fa-trash-can"></i>
+                  </a>
+
+                  <form id="delete-form-{{ $value->uid }}" action="{{ route('category.destroy', $value->uid) }}"
+                    method="POST" style="display:none;">
+                    @csrf
+                    @method('DELETE')
+                  </form>
+
+                </td>
+              </tr>
+              @endif
+              @endforeach
+              @else
+              <tr class="">
+                <td colspan="6" class="text-center">
+                  <img src="{{ asset('') }}backend/images/no-data.png" width="150" alt="No Data">
+                  <br>
+                  <span>No Category found</span>
+                </td>
+              </tr>
+              @endif
+
+
+              <!-- Add more rows as needed -->
+          </tbody>
         </table>
+      </div>
     </div>
-</div>
-</div>
+  </div>
 </section>
-
+<!-- Category Section End -->
 
 
 
@@ -95,13 +152,53 @@
 
 
 <script>
-    // Update Status 
+  // Form Validation
+    $("#fromCategory").validate({
+    rules: {
+        name: {
+            required: true,
+        },
+        
+        logo_file: {
+            required: true,              
+            extension: "jpg|jpeg|png|gif|webp",
+        }
+    },
+    messages: {
+        name: {
+            required: "Category name is required!",
+        },
+        
+        logo_file: {
+            required: "Please upload a logo!",
+            extension: "Only JPG, JPEG, PNG, GIF or WEBP files are allowed!"
+        }
+    },
+    errorElement: 'span',
+    errorClass: 'text-danger',
+    errorPlacement: function(error, element) {
+        if (element.attr("name") === "name") {
+            error.appendTo("#nameError");
+        }  else if (element.attr("name") === "logo_file") {
+            error.appendTo("#logoError");
+        } else {
+            error.insertAfter(element);
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
+
+
+// Update Status 
 $(document).ready(function() {
     $('.category-status').change(function() {
         let checkbox = $(this);
         let categoryId = checkbox.attr('data');
         let status = checkbox.is(':checked') ? 1 : 0;
-        console.log(categoryId)
+        console.log(status)
+        // console.log(categoryId)
         $.ajax({
             url: '/category/status/' + categoryId,
             type: 'POST',
@@ -133,7 +230,7 @@ $(document).ready(function() {
       // Translations: English, Bangla, Hindi, Arabic
       const translations = {
         category_setup_title: {
-          en: "Category Setup", bn: "ক্যাটাগরি সেটআপ", hi: "श्रेणी सेटअप", ar: "إعداد الفئة"
+          en: "Category List", bn: "ক্যাটাগরি সেটআপ", hi: "श्रेणी सेटअप", ar: "إعداد الفئة"
         },
         select_language: {
           en: "Select language", bn: "ভাষা নির্বাচন করুন", hi: "भाषा चुनें", ar: "اختر اللغة"
@@ -305,6 +402,5 @@ $(document).ready(function() {
 {{-- before --}}
 
 
-<!-- Category List Card End -->
+
 @endsection
-<!-- Category Section End -->

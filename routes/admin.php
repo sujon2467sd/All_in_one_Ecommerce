@@ -14,6 +14,8 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\SubCategoryController;
+
 
 Route::middleware('guest')->group(function () {
     Route::get('admin/login', [AdminController::class, 'login'])
@@ -50,7 +52,11 @@ Route::middleware(['admin'])->group(function () {
     });
     // End Brand
 
-    //category
+    //Category
     Route::resource('category', CategoryController::class);
     Route::post('/category/status/{uid}', [CategoryController::class, 'updateStatus']);
+
+    //SubCategory
+    Route::resource('sub-category', SubCategoryController::class);
+    Route::post('/sub-category/status/{uid}', [SubCategoryController::class, 'updateStatus']);
 });

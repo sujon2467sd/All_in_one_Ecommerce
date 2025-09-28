@@ -19,7 +19,9 @@ class CategoryController extends Controller
     {
         // dd('ok');
         return view('admin.category.list', [
-            'categories' => Category::latest()->get()
+            'categories' => Category::latest()->get(),
+            'category_count' => Category::count(),
+
         ]);
     }
 
@@ -29,7 +31,8 @@ class CategoryController extends Controller
     public function create()
     {
         return view('admin.category.add', [
-            'categories' => Category::latest()->get()
+            'categories' => Category::latest()->get(),
+            'category_count' => Category::count(),
         ]);
     }
 
@@ -44,10 +47,12 @@ class CategoryController extends Controller
         $request->validate([
             'name' => 'required',
             'logo_file' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
         ]);
 
 
-        // Image Upload
+
+        // logo Image
         $logoPath = null;
         if ($request->hasFile('logo_file')) {
             $file = $request->file('logo_file');
@@ -55,11 +60,23 @@ class CategoryController extends Controller
             $file->move(public_path('uploads/images/category'), $filename);
             $logoPath = 'uploads/images/category/' . $filename;
         }
+
+        // Image Upload
+        $bannerPath = null;
+        if ($request->hasFile('banner')) {
+            $file = $request->file('banner');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/images/category'), $filename);
+            $bannerPath = 'uploads/images/category/' . $filename;
+        }
         Category::create([
             'generated_by' => Auth::user()->id ?? null,
             'name' => $request->name,
             'logo' => $logoPath,
+            'banner' => $bannerPath,
             'serial' => $request->priority ?? 1,
+            'meta_title' => $request->meta_title,
+            'meta_description' => $request->meta_description,
         ]);
         $notification = array(
             'message' => 'Category Inserted Successfully',
@@ -96,6 +113,7 @@ class CategoryController extends Controller
 
             'name' => 'required',
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
 
 
         ]);
@@ -113,11 +131,28 @@ class CategoryController extends Controller
             $logoPath = 'uploads/images/category/' . $filename;
         }
 
+        // banner image
+        $bannerPath = $category->banner;
+
+        if ($request->hasFile('banner')) {
+            if ($category->banner && File::exists(public_path($category->banner))) {
+                File::delete(public_path($category->banner));
+            }
+
+            $file = $request->file('banner');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/images/category'), $filename);
+            $bannerPath = 'uploads/images/category/' . $filename;
+        }
+
         $category->update([
             'generated_by' => Auth::user()->id ?? null,
             'name' => $request->name,
             'logo' => $logoPath,
+            'banner' => $bannerPath,
             'serial' => $request->priority,
+            'meta_title' => $request->meta_title,
+            'meta_description' => $request->meta_description,
         ]);
 
         $notification = [
@@ -139,7 +174,7 @@ class CategoryController extends Controller
 
         if (!$category) {
             return redirect()->back()->with([
-                'message' => 'Brand not found!',
+                'message' => 'Category not found!',
                 'alert-type' => 'error',
             ]);
         }
