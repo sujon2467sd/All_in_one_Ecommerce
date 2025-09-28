@@ -87,12 +87,50 @@
               @enderror
             </div>
 
+            <div class="mb-4">
+              <label for="priority" class="form-label fw-medium" data-translate-key="set_priority_labels">Banner
+                Image</label>
+              <input type="file" name="banner" class="form-control" id="banner" accept="image/jpeg,image/png,image/jpg">
+              @error('banner')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+            </div>
 
         </div>
 
 
         <!-- Right: upload -->
         <div class="col-lg-6">
+
+
+          <div class="mb-4">
+            <label for="meta_titleLabel" class="form-label fw-medium" id="meta_titlelabel"
+              data-translate-key="category_name_labels">Meta Title </label>
+            <input type="text" name="meta_title" class="form-control" id="MetaTitle" placeholder="Meta title"
+              data-translate-key="meta_title_placeholder" value="{{ old('meta_title') }}" placeholder="Ex: Apex">
+            @error('meta_title')
+            <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <span id="meta_title"></span>
+          </div>
+
+          <div class="mb-4">
+            <label for="meta_descriptionLabel" class="form-label fw-medium" id="meta_descriptionlabel"
+              data-translate-key="category_name_labels">Meta Description </label>
+            <textarea name="meta_description" placeholder="Meta Description" class="form-control" id="" cols="30"
+              rows="5">
+              {{old('meta_description')}}
+            </textarea>
+            @error('meta_description')
+            <span class="text-danger">{{ $message }}</span>
+            @enderror
+
+            <span id="meta_description"></span>
+
+          </div>
+
+
+
           <div class="upload-panel">
             <!-- Box -->
             <div class="upload-box" id="uploadBox" title="Click to upload or drag & drop">
@@ -120,16 +158,20 @@
             <div class="upload-aside">
               <h6 data-translate-key="category_logo_label">Category Logo</h6>
               <p data-translate-key="category_logo_upload">Upload Image</p>
+
               <div class="help">
                 <p data-translate-key="upload_info">JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1
                   (500 x 500 px)
                 </p>
               </div>
+
               <div class="d-flex gap-2">
                 <button id="resetBtn" class="btn-reset px-3" data-translate-key="reset_button">Reset</button>
                 <button class="btn btn-primary px-3" type="submit" data-translate-key="submit_button">Submit</button>
               </div>
+
             </div>
+
           </div>
         </div>
         </form>
@@ -140,7 +182,7 @@
     <div class="card-custom">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
         <h2 class="list-header m-0 fs-lg fw-semibold"><span data-translate-key="category_list_title">Category
-            List</span><sup>2</sup></h2>
+            List</span><sup>{{$category_count}}</sup></h2>
         <div class="d-flex gap-3 category-list">
           <div class="input-group search-input-group">
             <input type="text" class="form-control" placeholder="Search by category" id="categorySearchInput"
@@ -193,8 +235,20 @@
                   <a class="btn action-btn download-action-btn me-2 bg-white"
                     href="{{route('category.edit',$value->uid)}}"><i class="fas fa-pen-to-square"></i></a>
 
-                  <a class="btn action-btn btn-delete" href="{{ route('category.destroy',$value->uid) }}" id="delete"><i
-                      class="fas fa-trash-can"></i></a>
+                  {{-- <a class="btn action-btn btn-delete" href="{{ route('category.destroy',$value->uid) }}"
+                    id="delete">
+                    <i class="fas fa-trash-can"></i></a> --}}
+                  <a href="javascript:void(0);"
+                    onclick="event.preventDefault(); document.getElementById('delete-form-{{ $value->uid }}').submit();"
+                    class="btn action-btn btn-delete">
+                    <i class="fas fa-trash-can"></i>
+                  </a>
+
+                  <form id="delete-form-{{ $value->uid }}" action="{{ route('category.destroy', $value->uid) }}"
+                    method="POST" style="display:none;">
+                    @csrf
+                    @method('DELETE')
+                  </form>
 
                 </td>
               </tr>
@@ -255,9 +309,15 @@
     errorPlacement: function(error, element) {
         if (element.attr("name") === "name") {
             error.appendTo("#nameError");
-        }  else if (element.attr("name") === "logo_file") {
+        }  
+        else if (element.attr("name") === "logo_file") {
             error.appendTo("#logoError");
-        } else {
+        } else if (element.attr("meta_title") === "meta_title") {
+            error.appendTo("#meta_title");
+        } else if (element.attr("meta_description") === "meta_description") {
+            error.appendTo("#meta_description");
+        } 
+        else {
             error.insertAfter(element);
         }
     },
@@ -325,6 +385,9 @@ $(document).ready(function() {
         },
         category_logo_label: {
           en: "Category Logo", bn: "ক্যাটাগরি লোগো", hi: "श्रेणी लोगो", ar: "شعار الفئة"
+        },
+        banner_image_label: {
+          en: "Banner Image", bn: "ক্যাটাগরি লোগো", hi: "श्रेणी लोगो", ar: "شعار الفئة"
         },
         category_logo_upload: {
           en: "Upload Image", bn: "ছবি আপলোড করুন", hi: "तस्विर अपलोड करना", ar: "تحميل الصورة"

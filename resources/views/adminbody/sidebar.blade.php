@@ -144,7 +144,7 @@
             </a>
           </li>
           <li class="submenu-item">
-            <a href="add_subcategory.html">
+            <a href="{{route('sub-category.create')}}">
               <span>Sub Categories</span>
             </a>
           </li>

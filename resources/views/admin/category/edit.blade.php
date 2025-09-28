@@ -5,151 +5,184 @@
 
 <!-- Category Section Start -->
 <section class="add_category">
-    <div class="container">
-        <!-- Header -->
-        <div class="header-title d-flex align-items-center gap-2 mb-4">
-            <img src="{{ asset('') }}backend/images/category/category.png" alt="category">
-            <span data-translate-key="category_setup_title">Category Setup</span>
-        </div>
-
-        {{-- src="{{ asset('') }}backend/images/ --}}
-
-        <!-- Language Selector -->
-        <div class="row">
-            <div class="col-lg-3">
-                <div class="lang-selector d-flex align-items-center gap-2 mb-4">
-                    <div class="dropdown">
-                        <button
-                            class="btn dropdown-toggle border-end border-top-0 border-bottom-0 border-start-0 rounded-0 fs-sm"
-                            type="button" id="languageDropdownButton" data-bs-toggle="dropdown" aria-expanded="false"
-                            data-translate-key="select_language">
-                            Select language
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="languageDropdownButton">
-                            <li><a class="dropdown-item" href="#" data-lang="en" data-lang-name="English (EN)">English
-                                    (EN)</a>
-                            </li>
-                            <li><a class="dropdown-item" href="#" data-lang="bn" data-lang-name="বাংলা (BN)">বাংলা
-                                    (BN)</a></li>
-                            <li><a class="dropdown-item" href="#" data-lang="hi" data-lang-name="हिन्दी (HI)">हिन्दी
-                                    (HI)</a>
-                            </li>
-                            <li><a class="dropdown-item" href="#" data-lang="ar" data-lang-name="العربية (AR)">العربية
-                                    (AR)</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <button class="btn border-0 text-primary fs-sm" id="selectedLanguage">English (EN)</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Add Category Form Card -->
-        <div class="card-custom">
-            <div class="row g-4">
-                <!-- Left: inputs -->
-                <div class="col-lg-6">
-
-                    <form action="{{ route('category.update', $value->uid) }}" id="fromCategory"
-                        enctype="multipart/form-data" method="POST">
-                        @csrf
-                        @method('PUT')
-
-
-                        <div class="mb-4">
-                            <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
-                                data-translate-key="category_name_label">Category Name* (EN)</label>
-                            <input type="text" name="name[en]" class="form-control" id="categoryName"
-                                placeholder="New Category" data-translate-key="new_category_placeholder"
-                                value="{{ $value->name['en'] }}" placeholder="Ex: Apex">
-                            @error('name')
-                            <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                            <span id="nameError"></span>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
-                                data-translate-key="category_name_label">Category Name* (BN)</label>
-                            <input type="text" value="{{ $value->name['bn'] }}" name="name[bn]" class="form-control"
-                                id="categoryName" placeholder="New Category"
-                                data-translate-key="new_category_placeholder" value="{{ old('name[bn]') }}"
-                                placeholder="Ex: Apex">
-                            @error('name')
-                            <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                            <span id="nameError"></span>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="priority" class="form-label fw-medium"
-                                data-translate-key="set_priority_label">Priority</label>
-                            <select class="form-select form-control" name="priority" id="priority">
-                                <option data-translate-key="set_priority_label1">Set Priority</option>
-                                <option {{$value->serial == 0 ? 'selected' : ''}} value="0">0</option>
-                                <option {{$value->serial == 1 ? 'selected' : ''}} value="1">1</option>
-                                <option {{$value->serial == 2 ? 'selected' : ''}} value="2">2</option>
-                            </select>
-                            @error('priority')
-                            <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-
-                </div>
-
-
-                <!-- Right: upload -->
-                <div class="col-lg-6">
-                    <div class="upload-panel">
-                        <!-- Box -->
-                        <div class="upload-box" id="uploadBox" title="Click to upload or drag & drop">
-                            <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg"
-                                hidden>
-                            <img id="previewImg" class="upload-preview" alt="preview">
-                            <div class="upload-placeholder">
-                                <div class="upload-icons">
-                                    <img src="{{ asset($value->logo) }}" alt="upload">
-                                </div>
-                                <div class="hint">
-                                    <span data-translate-key="click_to_upload" class="text-primary"><i
-                                            class="fa-regular fa-hand-pointer"></i> Click to upload</span><br><span
-                                        data-translate-key="drag_and_drop" class="text-secondary"><i
-                                            class="fa-arrows-alt"></i> or
-                                        drag and drop</span>
-                                </div>
-                                @error('logo_file')
-                                <small class="text-danger">{{ $message }}</small>
-                                @enderror
-                                <span id="logoError"></span>
-
-                            </div>
-                        </div>
-
-                        <!-- Aside -->
-                        <div class="upload-aside">
-                            <h6 data-translate-key="category_logo_label">Category Logo</h6>
-                            <p data-translate-key="category_logo_upload">Upload Image</p>
-                            <div class="help">
-                                <p data-translate-key="upload_info">JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1
-                                    (500 x 500 px)
-                                </p>
-                            </div>
-                            <div class="d-flex gap-2">
-                                <button id="resetBtn" class="btn-reset px-3"
-                                    data-translate-key="reset_button">Reset</button>
-                                <button class="btn btn-primary px-3" type="submit"
-                                    data-translate-key="submit_button">Update</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                </form>
-            </div>
-        </div>
-
-
+  <div class="container">
+    <!-- Header -->
+    <div class="header-title d-flex align-items-center gap-2 mb-4">
+      <img src="{{ asset('') }}backend/images/category/category.png" alt="category">
+      <span data-translate-key="category_setup_title">Category Setup</span>
     </div>
+
+    {{-- src="{{ asset('') }}backend/images/ --}}
+
+    <!-- Language Selector -->
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="lang-selector d-flex align-items-center gap-2 mb-4">
+          <div class="dropdown">
+            <button class="btn dropdown-toggle border-end border-top-0 border-bottom-0 border-start-0 rounded-0 fs-sm"
+              type="button" id="languageDropdownButton" data-bs-toggle="dropdown" aria-expanded="false"
+              data-translate-key="select_language">
+              Select language
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="languageDropdownButton">
+              <li><a class="dropdown-item" href="#" data-lang="en" data-lang-name="English (EN)">English
+                  (EN)</a>
+              </li>
+              <li><a class="dropdown-item" href="#" data-lang="bn" data-lang-name="বাংলা (BN)">বাংলা
+                  (BN)</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="hi" data-lang-name="हिन्दी (HI)">हिन्दी
+                  (HI)</a>
+              </li>
+              <li><a class="dropdown-item" href="#" data-lang="ar" data-lang-name="العربية (AR)">العربية
+                  (AR)</a>
+              </li>
+            </ul>
+          </div>
+          <button class="btn border-0 text-primary fs-sm" id="selectedLanguage">English (EN)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Category Form Card -->
+    <div class="card-custom">
+      <div class="row g-4">
+        <!-- Left: inputs -->
+        <div class="col-lg-6">
+
+          <form action="{{ route('category.update', $value->uid) }}" id="fromCategory" enctype="multipart/form-data"
+            method="POST">
+            @csrf
+            @method('PUT')
+
+
+            <div class="mb-4">
+              <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
+                data-translate-key="category_name_label">Category Name* (EN)</label>
+              <input type="text" name="name[en]" class="form-control" id="categoryName" placeholder="New Category"
+                data-translate-key="new_category_placeholder" value="{{ $value->name['en'] }}" placeholder="Ex: Apex">
+              @error('name')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+              <span id="nameError"></span>
+            </div>
+
+            <div class="mb-4">
+              <label for="categoryName" class="form-label fw-medium" id="categoryNameLabel"
+                data-translate-key="category_name_label">Category Name* (BN)</label>
+              <input type="text" value="{{ $value->name['bn'] }}" name="name[bn]" class="form-control" id="categoryName"
+                placeholder="New Category" data-translate-key="new_category_placeholder" value="{{ old('name[bn]') }}"
+                placeholder="Ex: Apex">
+              @error('name')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+              <span id="nameError"></span>
+            </div>
+
+            <div class="mb-4">
+              <label for="priority" class="form-label fw-medium"
+                data-translate-key="set_priority_label">Priority</label>
+              <select class="form-select form-control" name="priority" id="priority">
+                <option data-translate-key="set_priority_label1">Set Priority</option>
+                <option {{$value->serial == 0 ? 'selected' : ''}} value="0">0</option>
+                <option {{$value->serial == 1 ? 'selected' : ''}} value="1">1</option>
+                <option {{$value->serial == 2 ? 'selected' : ''}} value="2">2</option>
+              </select>
+              @error('priority')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+            </div>
+
+            <div class="mb-4">
+              <label for="priority" class="form-label fw-medium" data-translate-key="set_priority_labels">Banner
+                Image</label>
+              <input type="file" name="banner" class="form-control" id="banner" accept="image/jpeg,image/png,image/jpg">
+              <img src="{{ asset($value->banner) }}" alt="banner" width="100px" class="mt-2">
+              @error('banner')
+              <span class="text-danger">{{ $message }}</span>
+              @enderror
+            </div>
+
+
+        </div>
+
+
+        <!-- Right: upload -->
+        <div class="col-lg-6">
+
+          {{-- meta title --}}
+          <div class="mb-4">
+            <label for="meta_titleLabel" class="form-label fw-medium" id="meta_titlelabel"
+              data-translate-key="category_name_labels">Meta Title </label>
+            <input type="text" name="meta_title" class="form-control" id="MetaTitle" placeholder="Meta title"
+              data-translate-key="meta_title_placeholder" value="{{$value->meta_title}}" placeholder="Ex: Apex">
+            @error('meta_title')
+            <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <span id="meta_title"></span>
+          </div>
+
+          {{-- meta description --}}
+          <div class="mb-4">
+            <label for="meta_descriptionLabel" class="form-label fw-medium" id="meta_descriptionlabel"
+              data-translate-key="category_name_labels">Meta Description </label>
+            <textarea name="meta_description" placeholder="Meta Description" class="form-control" id="" cols="30"
+              rows="5">
+              {{$value->meta_description ?? old('meta_description')}}
+            </textarea>
+            @error('meta_description')
+            <span class="text-danger">{{ $message }}</span>
+            @enderror
+
+            <span id="meta_description"></span>
+
+          </div>
+
+
+          <div class="upload-panel">
+            <!-- Box -->
+            <div class="upload-box" id="uploadBox" title="Click to upload or drag & drop">
+              <input type="file" name="logo_file" id="imageInput" accept="image/jpeg,image/png,image/jpg" hidden>
+              <img id="previewImg" class="upload-preview" alt="preview">
+              <div class="upload-placeholder">
+                <div class="upload-icons">
+                  <img src="{{ asset($value->logo) }}" alt="upload">
+                </div>
+                <div class="hint">
+                  <span data-translate-key="click_to_upload" class="text-primary"><i
+                      class="fa-regular fa-hand-pointer"></i> Click to upload</span><br><span
+                    data-translate-key="drag_and_drop" class="text-secondary"><i class="fa-arrows-alt"></i> or
+                    drag and drop</span>
+                </div>
+                @error('logo_file')
+                <small class="text-danger">{{ $message }}</small>
+                @enderror
+                <span id="logoError"></span>
+
+              </div>
+            </div>
+
+            <!-- Aside -->
+            <div class="upload-aside">
+              <h6 data-translate-key="category_logo_label">Category Logo</h6>
+              <p data-translate-key="category_logo_upload">Upload Image</p>
+              <div class="help">
+                <p data-translate-key="upload_info">JPG, JPEG, PNG Image size : max 2 MB Ratio 1:1
+                  (500 x 500 px)
+                </p>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="resetBtn" class="btn-reset px-3" data-translate-key="reset_button">Reset</button>
+                <button class="btn btn-primary px-3" type="submit" data-translate-key="submit_button">Update</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+
+
+  </div>
 </section>
 <!-- Category Section End -->
 
@@ -161,7 +194,7 @@
 
 
 <script>
-    // Form Validation
+  // Form Validation
     $("#fromCategory").validate({
     rules: {
         name: {
