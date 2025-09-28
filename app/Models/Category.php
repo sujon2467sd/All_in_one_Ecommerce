@@ -17,32 +17,37 @@ class Category extends Model
     ];
 
 
-    // protected static function booted()
-    // {
-    //     static::creating(function ($category) {
-    //         $slug = Str::slug($category->name);
-    //         $originalSlug = $slug;
-    //         $count = 1;
-
-    //         while (Category::where('slug', $slug)->exists()) {
-    //             $slug = $originalSlug . '-' . $count++;
-    //         }
-
-    //         $category->slug = $slug;
-    //     });
-
-    //     static::updating(function ($category) {
-    //         if ($category->isDirty('name')) {
-    //             $slug = Str::slug($category->name);
-    //             $originalSlug = $slug;
-    //             $count = 1;
-
-    //             while (category::where('slug', $slug)->where('id', '!=', $category->id)->exists()) {
-    //                 $slug = $originalSlug . '-' . $count++;
-    //             }
-
-    //             $category->slug = $slug;
-    //         }
-    //     });
-    // }
+    protected static function booted()
+    {
+        static::creating(function ($category) {
+            $name = $category->name['en'] ?? $category->name['bn'];
+    
+            $slug = Str::slug($name);
+            $originalSlug = $slug;
+            $count = 1;
+    
+            while (Category::where('slug', $slug)->exists()) {
+                $slug = $originalSlug . '-' . $count++;
+            }
+    
+            $category->slug = $slug;
+        });
+    
+        static::updating(function ($category) {
+            if ($category->isDirty('name')) {
+                $name = $category->name['en'] ?? $category->name['bn'];
+    
+                $slug = Str::slug($name);
+                $originalSlug = $slug;
+                $count = 1;
+    
+                while (Category::where('slug', $slug)
+                    ->where('id', '!=', $category->id)
+                    ->exists()) {
+                    $slug = $originalSlug . '-' . $count++;
+                }
+                $category->slug = $slug;
+            }
+        });
+    }      
 }

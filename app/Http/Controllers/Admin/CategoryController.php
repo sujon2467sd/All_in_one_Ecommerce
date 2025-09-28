@@ -60,7 +60,6 @@ class CategoryController extends Controller
             'name' => $request->name,
             'logo' => $logoPath,
             'serial' => $request->priority ?? 1,
-            'slug' => 'cat-' . (Category::max('id') + 1),
         ]);
         $notification = array(
             'message' => 'Category Inserted Successfully',
@@ -119,7 +118,6 @@ class CategoryController extends Controller
             'name' => $request->name,
             'logo' => $logoPath,
             'serial' => $request->priority,
-            'slug' => 'cat-' . $category->id,
         ]);
 
         $notification = [
@@ -140,7 +138,6 @@ class CategoryController extends Controller
         $category = Category::where('uid', $id)->firstOrFail();
 
         if (!$category) {
-
             return redirect()->back()->with([
                 'message' => 'Brand not found!',
                 'alert-type' => 'error',
@@ -153,7 +150,7 @@ class CategoryController extends Controller
 
         $category->delete();
 
-        return redirect()->back()->with([
+        return back()->with([
             'message' => 'Category deleted successfully!',
             'alert-type' => 'success',
         ]);
