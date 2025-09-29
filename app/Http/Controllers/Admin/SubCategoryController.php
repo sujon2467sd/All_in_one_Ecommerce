@@ -83,7 +83,7 @@ class SubCategoryController extends Controller
             'serial' => $request->priority ?? 1,
             'meta_title' => $request->meta_title,
             'meta_description' => $request->meta_description,
-            'slug' => 'cat-' . (Category::max('id') + 1),
+            'slug' => 'subcat-' . (SubCategory::max('id') + 1),
         ]);
         $notification = array(
             'message' => 'Inserted Successfully',
@@ -124,6 +124,7 @@ class SubCategoryController extends Controller
             'name' => 'required',
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'banner' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+            'category_id' => 'required',
 
         ]);
 
@@ -163,7 +164,7 @@ class SubCategoryController extends Controller
             'serial' => $request->priority,
             'meta_title' => $request->meta_title,
             'meta_description' => $request->meta_description,
-            'slug' => 'cat-' . $subcategory->id,
+            'slug' => 'subcat-' . $subcategory->id,
         ]);
 
         $notification = [

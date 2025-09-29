@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AttributeController;
+use App\Http\Controllers\Admin\AttributeValueController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -15,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SubCategoryController;
-
+use App\Http\Controllers\Admin\SubSubCategoryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('admin/login', [AdminController::class, 'login'])
@@ -59,4 +61,16 @@ Route::middleware(['admin'])->group(function () {
     //SubCategory
     Route::resource('sub-category', SubCategoryController::class);
     Route::post('/sub-category/status/{uid}', [SubCategoryController::class, 'updateStatus']);
+
+    //Sub SubCategory
+    Route::resource('sub-sub-category', SubSubCategoryController::class);
+    Route::get('/get-subcategories/{category_id}', [SubSubCategoryController::class, 'GetSubCategory']);
+    Route::post('/sub-sub-category/status/{uid}', [SubSubCategoryController::class, 'updateStatus']);
+
+    // Attribute
+    Route::resource('attribute', AttributeController::class);
+    Route::post('/attribute/status/{uid}', [AttributeController::class, 'updateStatus']);
+    //Attribute Value
+    Route::resource('attribute-value', AttributeValueController::class);
+    Route::post('/attribute-value/status/{uid}', [AttributeValueController::class, 'updateStatus']);
 });

@@ -237,9 +237,10 @@
                         <tr>
 
                             <th data-translate-key="th_id">ID</th>
-                            <th data-translate-key="th_category_image">Category Image</th>
+                            <th data-translate-key="th_category_image">Sub Category Image</th>
+                            <th data-translate-key="th_name">Sub Category Name</th>
                             <th data-translate-key="th_category_name">Category Name</th>
-                            <th data-translate-key="th_name">Name</th>
+
                             <th data-translate-key="th_priority">Priority</th>
                             <th data-translate-key="th_home_category_status">Home Category Status</th>
                             <th data-translate-key="th_action">Action</th>
@@ -451,8 +452,8 @@ $(document).ready(function() {
         },
         export_button: { en: "Export", bn: "এক্সপোর্ট", hi: "एक्सपोर्ट", ar: "تصدير" },
         th_id: { en: "ID", bn: "আইডি", hi: "आईडी", ar: "المعرف" },
-        th_category_image: { en: "Category Image", bn: "ক্যাটাগরির ছবি", hi: "श्रेणी की छवि", ar: "صورة الفئة" },
-        th_name: { en: "Name", bn: "নাম", hi: "नाम", ar: "الاسم" },
+        th_category_image: { en: "Sub Category Image", bn: "ক্যাটাগরির ছবি", hi: "श्रेणी की छवि", ar: "صورة الفئة" },
+        th_name: { en: "Sub Category Name", bn: "নাম", hi: "नाम", ar: "الاسم" },
         th_priority: { en: "Priority", bn: "অগ্রাধিকার", hi: "प्राथमिकता", ar: "الأولوية" },
         th_home_category_status: {
           en: "Home Category Status", bn: "হোম ক্যাটাগরি স্ট্যাটাস", hi: "होम श्रेणी स्थिति", ar: "حالة فئة الصفحة الرئيسية"
