@@ -148,6 +148,13 @@
               <span>Sub Categories</span>
             </a>
           </li>
+
+          <li class="submenu-item">
+            <a href="{{route('sub-sub-category.create')}}">
+              <span>Sub Sub Categories</span>
+            </a>
+          </li>
+
         </ul>
       </li>
 
@@ -172,9 +179,15 @@
       </li>
 
       <li class="menu-item">
-        <a href="attribute_setup.html">
+        <a href="{{route('attribute.create')}}">
           <i class="fa-solid fa-sliders"></i>
           <span>Product Attribute Setup</span>
+        </a>
+      </li>
+      <li class="menu-item">
+        <a href="{{route('attribute-value.create')}}">
+          <i class="fa-solid fa-sliders"></i>
+          <span> Attribute Value Setup</span>
         </a>
       </li>
 
