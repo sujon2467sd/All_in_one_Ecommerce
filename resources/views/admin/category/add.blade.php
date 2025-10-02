@@ -240,7 +240,7 @@
                     <i class="fas fa-trash-can"></i></a> --}}
                   <a href="javascript:void(0);"
                     onclick="event.preventDefault(); document.getElementById('delete-form-{{ $value->uid }}').submit();"
-                    class="btn action-btn btn-delete">
+                    class="btn action-btn btn-delete" id="delete">
                     <i class="fas fa-trash-can"></i>
                   </a>
 
