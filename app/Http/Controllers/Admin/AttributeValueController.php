@@ -7,6 +7,7 @@ use App\Models\AttributeValue;
 use Illuminate\Http\Request;
 use App\Models\Attribute;
 
+
 class AttributeValueController extends Controller
 {
     /**
@@ -16,6 +17,8 @@ class AttributeValueController extends Controller
     {
         //
     }
+
+
 
     /**
      * Show the form for creating a new resource.

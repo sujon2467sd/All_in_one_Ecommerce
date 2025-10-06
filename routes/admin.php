@@ -16,8 +16,13 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\CurrencyController;
+use App\Http\Controllers\Admin\LanguageController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\SubSubCategoryController;
+use App\Http\Controllers\Admin\UnitController;
 
 Route::middleware('guest')->group(function () {
     Route::get('admin/login', [AdminController::class, 'login'])
@@ -73,4 +78,22 @@ Route::middleware(['admin'])->group(function () {
     //Attribute Value
     Route::resource('attribute-value', AttributeValueController::class);
     Route::post('/attribute-value/status/{uid}', [AttributeValueController::class, 'updateStatus']);
+    //unit 
+    Route::resource('unit', UnitController::class);
+
+    //product
+    Route::resource('product', ProductController::class);
+    Route::get('/get-sub-subcategories/{subcategory_id}', [ProductController::class, 'GetSubSubCategory']);
+
+    //language
+    Route::resource('language', LanguageController::class);
+    Route::post('/language/status/{uid}', [LanguageController::class, 'updateStatus']);
+
+    //currency
+    Route::resource('currency', CurrencyController::class);
+    Route::post('/currency/status/{uid}', [CurrencyController::class, 'updateStatus']);
+
+    //coupon
+    Route::resource('coupon', CouponController::class);
+    Route::post('/coupon/status/{uid}', [CouponController::class, 'updateStatus']);
 });

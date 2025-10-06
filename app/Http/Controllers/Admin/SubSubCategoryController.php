@@ -66,8 +66,6 @@ class SubSubCategoryController extends Controller
 
         ]);
 
-
-
         // logo Image
         $logoPath = null;
         if ($request->hasFile('logo_file')) {

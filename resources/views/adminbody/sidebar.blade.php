@@ -178,10 +178,38 @@
         </ul>
       </li>
 
-      <li class="menu-item">
+
+      <li class="menu-item has-submenu">
+        <div class="menu-link">
+          <i class="fa fa-tags"></i>
+          <span>All Attribute</span>
+          <i class="fa fa-chevron-down submenu-toggle"></i>
+        </div>
+        <ul class="submenu">
+          <li class="submenu-item">
+            <a href="{{route('attribute.create')}}">
+              <span> Attribute Setup</span>
+            </a>
+          </li>
+          <li class="submenu-item">
+            <a href="{{route('attribute-value.create')}}">
+              <span> Attribute Value Setup</span>
+            </a>
+          </li>
+
+          <li class="submenu-item">
+            <a href="{{route('unit.create')}}">
+              <span> Add Unit</span>
+            </a>
+          </li>
+
+        </ul>
+      </li>
+
+      {{-- <li class="menu-item">
         <a href="{{route('attribute.create')}}">
           <i class="fa-solid fa-sliders"></i>
-          <span>Product Attribute Setup</span>
+          <span> Attribute Setup</span>
         </a>
       </li>
       <li class="menu-item">
@@ -189,7 +217,7 @@
           <i class="fa-solid fa-sliders"></i>
           <span> Attribute Value Setup</span>
         </a>
-      </li>
+      </li> --}}
 
       <li class="menu-item has-submenu">
         <div class="menu-link">
@@ -205,7 +233,7 @@
             </a>
           </li>
           <li class="submenu-item">
-            <a href="inhouse_add_new_product.html">
+            <a href="{{route('product.create')}}">
               <span>Add New Product</span>
             </a>
           </li>
@@ -404,6 +432,7 @@
           </li>
         </ul>
       </li>
+
       <li class="menu-item has-submenu">
         <div class="menu-link">
           <i class="fa-solid fa-user-group"></i>
@@ -428,6 +457,32 @@
           </li>
         </ul>
       </li>
+
+      <li class="menu-item has-submenu">
+        <div class="menu-link">
+          <i class="fa-solid fa-user-group"></i>
+          <span>General Setting</span>
+          <i class="fa fa-chevron-down submenu-toggle"></i>
+        </div>
+        <ul class="submenu">
+          <li class="submenu-item">
+            <a href="{{route('language.create')}} ">
+              <span>Language </span>
+            </a>
+          </li>
+          <li class="submenu-item">
+            <a href="{{route('coupon.create')}}">
+              <span>Add Coupon </span>
+            </a>
+          </li>
+          <li class="submenu-item">
+            <a href="{{route('currency.create')}}">
+              <span>Add Currency</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
       <li class="menu-item logout-active my-3">
         <div class="menu-link">
           <i class="fa fa-right-from-bracket"></i>
